@@ -113,6 +113,22 @@
       color: #ffffff; border-color: #58a6ff;
     }
 
+    /* Corner TikTok Join Button */
+    .board-head-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .tiktok-corner-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff0050, #00f2ea);
+      color: #ffffff; font-size: 11px; font-weight: 900;
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(255, 0, 80, 0.3);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+    }
+
     .rule-banner {
       margin-bottom: 10px; padding: 10px 12px; border-radius: 10px;
       background: rgba(210, 153, 34, 0.15); border: 1px solid rgba(210, 153, 34, 0.45);
@@ -288,7 +304,7 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- FIRST-TIME ENTRY SCREEN (Shown until user submits Name & UID once) -->
+    <!-- FIRST-TIME ENTRY SCREEN -->
     <div id="onboardScreen" class="onboard-card">
       <h1 class="onboard-title">ᴬS™GAMER࿐ গিল্ডে স্বাগতম</h1>
       <div class="onboard-sub">
@@ -340,7 +356,7 @@
         <button class="nav-tab-btn" id="tabChatBtn" onclick="switchTab('chat')">📩 সরাসরি কথা</button>
       </div>
 
-      <!-- Secret Admin PIN Box (Only after 5 taps on Guild Name) -->
+      <!-- Secret Admin PIN Box -->
       <div class="card hidden" id="secretPinBox">
         <div class="title">
           <span>🔐 অ্যাডমিন পিন</span>
@@ -419,9 +435,11 @@
       <!-- TAB 1: MEMBERS LEADERBOARD -->
       <div id="boardTab">
         <div class="card">
-          <div class="title">
-            <span>🏆 সদস্য লিডারবোর্ড</span>
-            <span class="sub-tag">টার্গেট: 5000</span>
+          <div class="board-head-row">
+            <span style="font-size:14px;font-weight:700;">🏆 সদস্য লিডারবোর্ড</span>
+            <a class="tiktok-corner-btn" href="https://tiktok.me/group/ZSsXKkkU3/" target="_blank" rel="noopener noreferrer">
+              🎵 টিকটক গ্রুপে জয়েন করুন
+            </a>
           </div>
           <div class="rule-banner">
             🎁 প্রতি সপ্তাহে মিনিমাম ৫,০০০ গ্লোরি করতে হবে। সর্বোচ্চ গ্লোরিদাতা পাবে পুরস্কার বা গিফট।
