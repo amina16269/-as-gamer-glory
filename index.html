@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ᴬS™GAMER࿐ Glory Manager</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: #0d1117;
+      color: #f0f6fc;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      color: #58a6ff;
+    }
+    .sub {
+      font-size: 12px;
+      color: #8b949e;
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #fff;
+      font-size: 14px;
+    }
+    .full { grid-column: 1 / -1; }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-add { background: #238636; color: #fff; }
+    .btn-copy { background: #1f6feb; color: #fff; }
+    .btn-week { background: #9e6a03; color: #fff; }
+    .btn-del {
+      background: #da3633;
+      color: #fff;
+      flex: 0;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .member {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #21262d;
+      gap: 8px;
+    }
+    .member:last-child { border-bottom: none; }
+    .m-name { font-weight: 700; font-size: 14px; }
+    .m-meta { font-size: 12px; color: #8b949e; margin-top: 2px; }
+    .ok { color: #3fb950; font-weight: 600; }
+    .due { color: #f85149; font-weight: 600; }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: #0d1117;
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <h1>ᴬS™GAMER࿐ Glory Manager</h1>
+      <div class="sub">গিল্ড গ্লোরি হিসাব, লিডারবোর্ড ও হোয়াটসঅ্যাপ রিপোর্ট জেনারেটর</div>
+
+      <div class="grid">
+        <input id="name" class="full" placeholder="মেম্বারের নাম (যেমন: Sakib)" />
+        <input id="prev" type="number" placeholder="আগের গ্লোরি" />
+        <input id="curr" type="number" placeholder="বর্তমান গ্লোরি" />
+        <input id="target" class="full" type="number" placeholder="সাপ্তাহিক টার্গেট (যেমন: 1000)" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-add" onclick="saveMember()">সেভ / আপডেট</button>
+        <button class="btn-week" onclick="newWeek()">নতুন সপ্তাহ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="m-name" style="margin-bottom:8px;">🏆 লিডারবোর্ড ও হিসাব</div>
+      <div id="list"></div>
+    </div>
+
+    <div class="card">
+      <div class="m-name">📋 হোয়াটসঅ্যাপ / টেলিগ্রাম রিপোর্ট</div>
+      <textarea id="reportBox" readonly></textarea>
+      <div class="btn-row">
+        <button class="btn-copy" onclick="copyReport()">রিপোর্ট কপি করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let members = JSON.parse(localStorage.getItem("as_glory_members") || "[]");
+
+    function saveToStorage() {
+      localStorage.setItem("as_glory_members", JSON.stringify(members));
+      render();
+    }
+
+    function saveMember() {
+      const name = document.getElementById("name").value.trim();
+      const prev = Number(document.getElementById("prev").value);
+      const curr = Number(document.getElementById("curr").value);
+      const target = Number(document.getElementById("target").value) || 1000;
+
+      if (!name) {
+        alert("মেম্বারের নাম লিখুন");
+        return;
+      }
+
+      const idx = members.findIndex(m => m.name.toLowerCase() === name.toLowerCase());
+      const item = { name, prev, curr, target };
+
+      if (idx > -1) {
+        members[idx] = item;
+      } else {
+        members.push(item);
+      }
+
+      document.getElementById("name").value = "";
+      document.getElementById("prev").value = "";
+      document.getElementById("curr").value = "";
+      saveToStorage();
+    }
+
+    function removeMember(index) {
+      members.splice(index, 1);
+      saveToStorage();
+    }
+
+    function newWeek() {
+      if (!confirm("নতুন সপ্তাহ শুরু করবেন? সবার বর্তমান গ্লোরি 'আগের গ্লোরি' হিসেবে সেট হবে।")) return;
+      members = members.map(m => ({ ...m, prev: m.curr }));
+      saveToStorage();
+    }
+
+    function copyReport() {
+      const box = document.getElementById("reportBox");
+      box.select();
+      document.execCommand("copy");
+      alert("রিপোর্ট কপি হয়েছে! এখন হোয়াটসঅ্যাপ বা টেলিগ্রামে পেস্ট করুন।");
+    }
+
+    function render() {
+      const listEl = document.getElementById("list");
+      const reportEl = document.getElementById("reportBox");
+
+      const calculated = members.map((m, origIdx) => {
+        const gained = m.curr - m.prev;
+        const due = Math.max(0, m.target - gained);
+        return { ...m, gained, due, origIdx };
+      }).sort((a, b) => b.gained - a.gained);
+
+      if (calculated.length === 0) {
+        listEl.innerHTML = '<div class="sub">এখনো কোনো মেম্বার যুক্ত করা হয়নি।</div>';
+        reportEl.value = "";
+        return;
+      }
+
+      listEl.innerHTML = calculated.map((m, i) => `
+        <div class="member">
+          <div>
+            <div class="m-name">${i + 1}. ${m.name}</div>
+            <div class="m-meta">
+              গ্লোরি: <b>${m.gained}</b> / ${m.target} •
+              ${m.due === 0 ? '<span class="ok">টার্গেট পূর্ণ ✅</span>' : `<span class="due">বাকি ${m.due}</span>`}
+            </div>
+          </div>
+          <button class="btn-del" onclick="removeMember(${m.origIdx})">মুছুন</button>
+        </div>
+      `).join("");
+
+      let report = "🏆 *ᴬS™GAMER࿐ গিল্ড গ্লোরি রিপোর্ট* 🏆\n\n";
+      calculated.forEach((m, i) => {
+        const status = m.due === 0 ? "✅ পূর্ণ" : `⏳ বাকি ${m.due}`;
+        report += `${i + 1}. ${m.name} — ${m.gained}/${m.target} (${status})\n`;
+      });
+      reportEl.value = report.trim();
+    }
+
+    render();
+  </script>
+</body>
+</html>
