@@ -3,296 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ᴬS™GAMER࿐ Guild Command Center</title>
+  <title>ᴬS™GAMER࿐ Guild Board</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      padding: 12px;
-      background: #0b0f17;
-      color: #f0f6fc;
-    }
-    .app {
-      max-width: 500px;
-      margin: 0 auto;
-    }
+    body { margin: 0; padding: 12px; background: #0b0f17; color: #f0f6fc; }
+    .wrap { max-width: 480px; margin: 0 auto; }
     .card {
       background: #131a24;
-      border: 1px solid #263244;
+      border: 1px solid #243042;
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 12px;
     }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    h1 { margin: 0; font-size: 17px; color: #58a6ff; }
+    .live {
+      font-size: 11px; color: #3fb950;
+      background: rgba(63, 185, 80, 0.14);
+      border: 1px solid rgba(63, 185, 80, 0.35);
+      padding: 4px 8px; border-radius: 999px; white-space: nowrap;
     }
-    h1 {
-      margin: 0;
-      font-size: 18px;
-      color: #58a6ff;
+    .notice {
+      margin-top: 8px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(88, 166, 255, 0.08); border-left: 3px solid #58a6ff;
+      font-size: 13px; white-space: pre-line; line-height: 1.45;
     }
-    .badge-live {
-      font-size: 11px;
-      background: rgba(63, 185, 80, 0.15);
-      color: #3fb950;
-      border: 1px solid rgba(63, 185, 80, 0.4);
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .sub {
-      font-size: 12px;
-      color: #8b949e;
-      margin-top: 4px;
-    }
-    .notice-box {
-      background: rgba(88, 166, 255, 0.08);
-      border-left: 4px solid #58a6ff;
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 8px;
-      white-space: pre-line;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #e6edf3;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .stat-box {
-      background: #0b0f17;
-      border: 1px solid #212c3d;
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
-    .stat-num { font-size: 15px; font-weight: 700; color: #58a6ff; }
-    .stat-lbl { font-size: 11px; color: #8b949e; margin-top: 2px; }
-    .section-title {
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    input, textarea, select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #2c384b;
-      background: #0b0f17;
-      color: #fff;
-      font-size: 13px;
-    }
+    .title { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .full { grid-column: 1 / -1; }
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
+    input, select, textarea {
+      width: 100%; padding: 10px; border-radius: 10px;
+      border: 1px solid #2a3648; background: #0b0f17; color: #fff; font-size: 13px;
     }
+    .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
     button {
-      flex: 1;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 12.5px;
-      cursor: pointer;
+      flex: 1; padding: 10px; border: none; border-radius: 10px;
+      font-weight: 600; font-size: 12.5px; cursor: pointer;
     }
-    .btn-add { background: #238636; color: #fff; }
-    .btn-copy { background: #1f6feb; color: #fff; }
-    .btn-warn { background: #b62324; color: #fff; }
-    .btn-week { background: #9e6a03; color: #fff; }
-    .btn-sub { background: #1f2937; color: #e6edf3; border: 1px solid #303c4f; }
-    .btn-del {
-      background: #da3633;
-      color: #fff;
-      flex: 0;
-      padding: 6px 10px;
-      font-size: 12px;
+    .btn-green { background: #238636; color: #fff; }
+    .btn-blue { background: #1f6feb; color: #fff; }
+    .btn-amber { background: #9e6a03; color: #fff; }
+    .btn-red { background: #da3633; color: #fff; flex: 0; padding: 6px 10px; font-size: 11.5px; }
+    .btn-ghost { background: #1d2633; color: #e6edf3; border: 1px solid #2e3b4e; }
+
+    .item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 4px; border-bottom: 1px solid #1f2938;
     }
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+    .item:last-child { border-bottom: none; }
+    .name { font-weight: 700; font-size: 13.5px; }
+    .uid { color: #79c0ff; font-size: 11.5px; }
+    .meta { font-size: 12px; color: #9da7b3; margin-top: 3px; }
+    .pill {
+      display: inline-block; margin-top: 4px; padding: 2px 8px;
+      border-radius: 999px; font-size: 11px; font-weight: 600;
     }
-    .filter-btn {
-      flex: 1;
-      min-width: 72px;
-      padding: 7px 6px;
-      font-size: 11.5px;
-      background: #0b0f17;
-      color: #8b949e;
-      border: 1px solid #263244;
-      border-radius: 8px;
-    }
-    .filter-btn.active {
-      background: #1f6feb;
-      color: #fff;
-      border-color: #1f6feb;
-    }
-    .member {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 4px;
-      border-bottom: 1px solid #212c3d;
-      gap: 8px;
-    }
-    .member:last-child { border-bottom: none; }
-    .m-name { font-weight: 700; font-size: 14px; }
-    .m-uid { font-size: 11.5px; color: #79c0ff; font-weight: 600; }
-    .m-meta { font-size: 12px; color: #8b949e; margin-top: 3px; }
-    .ok { color: #3fb950; font-weight: 600; }
-    .due { color: #f85149; font-weight: 600; }
-    .tag {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .tag-gift { background: rgba(63, 185, 80, 0.16); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.35); }
-    .tag-nogift { background: rgba(210, 153, 34, 0.16); color: #e3b341; border: 1px solid rgba(210, 153, 34, 0.35); }
-    .tag-kick { background: rgba(248, 81, 73, 0.16); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.35); }
-    textarea.report-area {
-      min-height: 140px;
-      margin-top: 8px;
-      line-height: 1.45;
-    }
+    .p-gift { background: rgba(63,185,80,0.16); color: #3fb950; }
+    .p-warn { background: rgba(248,81,73,0.16); color: #ff7b72; }
+    .p-mid { background: rgba(139,148,158,0.16); color: #c9d1d9; }
+    .msg { font-size: 12px; color: #3fb950; margin-top: 6px; min-height: 16px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- Top Header & Live Stats -->
+  <div class="wrap">
+    <!-- Header & Leader Notice -->
     <div class="card">
-      <div class="header-top">
-        <h1>ᴬS™GAMER࿐ Command Center</h1>
-        <span class="badge-live" id="syncStatus">● কানেক্ট হচ্ছে...</span>
+      <div class="top">
+        <h1>ᴬS™GAMER࿐ গিল্ড বোর্ড</h1>
+        <span class="live" id="statusDot">● লাইভ</span>
       </div>
-      <div class="sub">UID গ্লোরি লিডারবোর্ড, গিফট/রিমুভ স্ট্যাটাস ও লিডার নির্দেশনা</div>
-
-      <div class="stats">
-        <div class="stat-box">
-          <div class="stat-num" id="totalMembers">0</div>
-          <div class="stat-lbl">মোট মেম্বার</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="totalGained">0</div>
-          <div class="stat-lbl">মোট গ্লোরি</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="giftCount">0</div>
-          <div class="stat-lbl">গিফট পাবে</div>
-        </div>
-      </div>
+      <div class="notice" id="noticeBox">এখনো কোনো নির্দেশনা দেওয়া হয়নি।</div>
     </div>
 
-    <!-- Leader Notice / Direction Board (Publicly Visible) -->
+    <!-- Live Leaderboard (Auto Gift Top 5 & Auto Low-Glory Warning) -->
     <div class="card">
-      <div class="section-title">
-        <span>📢 লিডারের নির্দেশনা ও মেসেজ</span>
+      <div class="title">
+        <span>🏆 লিডারবোর্ড</span>
+        <span class="uid" id="ruleHint">Top 5 গিফট • <1500 ঝুঁকি</span>
       </div>
-      <div class="notice-box" id="leaderNoticeView">এখনো কোনো নির্দেশনা দেওয়া হয়নি।</div>
+      <div id="boardList"><div class="meta">ডাটা লোড হচ্ছে...</div></div>
     </div>
 
-    <!-- Leader Login / Logout Box -->
+    <!-- Member Self Glory Update -->
     <div class="card">
-      <div id="loginPanel">
-        <div class="section-title">🔐 লিডার / অ্যাডমিন কন্ট্রোল</div>
+      <div class="title">🎯 মেম্বার গ্লোরি আপডেট দিন</div>
+      <div class="grid">
+        <input id="uUid" placeholder="আপনার UID" />
+        <input id="uGlory" type="number" placeholder="এই সপ্তাহের গ্লোরি" />
+        <input id="uProof" class="full" placeholder="স্ক্রিনশট বা প্রুফ লিংক / নোট (ঐচ্ছিক)" />
+      </div>
+      <div class="row">
+        <button class="btn-blue" onclick="submitMemberGlory()">গ্লোরি সাবমিট করুন</button>
+      </div>
+      <div class="msg" id="uMsg"></div>
+    </div>
+
+    <!-- Admin PIN Login & Clean Controls -->
+    <div class="card">
+      <div id="adminLoginBox">
+        <div class="title">🔐 অ্যাডমিন পিন</div>
         <div class="grid">
-          <input id="pinInput" class="full" type="password" placeholder="লিডার পিন লিখুন (ডিফল্ট: 16269)" />
+          <input id="pinField" class="full" type="password" placeholder="গোপন পিন লিখুন" />
         </div>
-        <div class="btn-row">
-          <button class="btn-copy" onclick="loginLeader()">লিডার হিসেবে লগইন</button>
+        <div class="row">
+          <button class="btn-ghost" onclick="unlockAdmin()">অ্যাডমিন খুলুন</button>
         </div>
       </div>
 
       <div id="adminPanel" class="hidden">
-        <div class="section-title">
-          <span>👑 লিডার প্যানেল (অনলাইন)</span>
-          <button class="btn-sub" style="flex:0; padding:6px 10px;" onclick="logoutLeader()">লগআউট</button>
+        <div class="title">
+          <span>👑 অ্যাডমিন কন্ট্রোল</span>
+          <button class="btn-ghost" style="flex:0; padding:5px 10px;" onclick="lockAdmin()">লক</button>
         </div>
 
-        <!-- Notice Update -->
-        <div class="m-name" style="margin-top:8px; margin-bottom:6px;">✍️ নির্দেশনা / মেসেজ আপডেট</div>
-        <textarea id="noticeInput" rows="3" placeholder="সব মেম্বারের জন্য নির্দেশনা, টার্গেট নিয়ম বা মেসেজ লিখুন..."></textarea>
-        <div class="btn-row">
-          <button class="btn-copy" onclick="saveNotice()">নির্দেশনা সেভ করুন</button>
-        </div>
-
-        <!-- Member Add / Update -->
-        <div class="m-name" style="margin-top:16px; margin-bottom:6px;">➕ মেম্বার যোগ বা গ্লোরি আপডেট</div>
         <div class="grid">
-          <input id="uid" placeholder="মেম্বারের UID (যেমন: 123456789)" />
-          <input id="name" placeholder="মেম্বারের নাম (যেমন: Sakib)" />
-          <input id="prev" type="number" placeholder="আগের গ্লোরি (সপ্তাহ শুরুর)" />
-          <input id="curr" type="number" placeholder="বর্তমান গ্লোরি (এখনকার)" />
-          <input id="target" type="number" placeholder="টার্গেট (যেমন: 5000)" />
-          <select id="status">
-            <option value="gift">🎁 গিফট দেওয়া হবে</option>
-            <option value="nogift">❌ গিফট দেওয়া হবে না</option>
-            <option value="kick">⚠️ গিল্ড থেকে বের করা হবে</option>
+          <input id="aUid" placeholder="মেম্বার UID" />
+          <input id="aName" placeholder="নাম (ঐচ্ছিক)" />
+          <input id="aGlory" type="number" placeholder="গ্লোরি" />
+          <select id="aState">
+            <option value="online">🟢 অনলাইন</option>
+            <option value="offline">⚫ অফলাইন</option>
           </select>
+          <input id="aOffDays" class="full" type="number" placeholder="কতদিন ধরে অফলাইন (অনলাইন হলে 0)" />
+        </div>
+        <div class="row">
+          <button class="btn-green" onclick="saveByAdmin()">UID সেভ / আপডেট</button>
+          <button class="btn-amber" onclick="resetWeekGlory()">নতুন সপ্তাহ (০)</button>
         </div>
 
-        <div class="btn-row">
-          <button class="btn-add" onclick="saveMember()">সেভ / আপডেট</button>
-          <button class="btn-week" onclick="newWeek()">নতুন সপ্তাহ</button>
+        <div class="row">
+          <textarea id="aNotice" rows="2" placeholder="লিডারের নির্দেশনা লিখুন..."></textarea>
         </div>
-      </div>
-    </div>
-
-    <!-- Public Leaderboard -->
-    <div class="card">
-      <div class="section-title">🏆 গিল্ড লিডারবোর্ড (১ম, ২য়, ৩য়...)</div>
-
-      <div class="filter-row">
-        <button class="filter-btn active" id="f-all" onclick="setFilter('all')">সবাই</button>
-        <button class="filter-btn" id="f-gift" onclick="setFilter('gift')">🎁 গিফট</button>
-        <button class="filter-btn" id="f-due" onclick="setFilter('due')">⏳ বাকি</button>
-        <button class="filter-btn" id="f-kick" onclick="setFilter('kick')">⚠️ বের করা</button>
-      </div>
-
-      <div id="list"></div>
-    </div>
-
-    <!-- Report Generator -->
-    <div class="card">
-      <div class="section-title">📋 রিপোর্ট জেনারেটর</div>
-      <textarea id="reportBox" class="report-area" readonly></textarea>
-
-      <div class="btn-row">
-        <button class="btn-copy" onclick="genFullReport()">পূর্ণ রিপোর্ট</button>
-        <button class="btn-warn" onclick="genDueReport()">বাকিদের লিস্ট</button>
-        <button class="btn-add" onclick="copyReport()">কপি করুন</button>
+        <div class="row">
+          <button class="btn-blue" onclick="saveNoticeByAdmin()">নির্দেশনা সেভ</button>
+          <button class="btn-ghost" onclick="copyTelegramSummary()">টেলিগ্রাম কপি</button>
+        </div>
+        <div class="msg" id="aMsg"></div>
       </div>
     </div>
   </div>
 
-  <!-- Firebase Realtime Database (Compat SDK for easy mobile & GitHub Pages use) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
   <script>
-    const LEADER_PIN = "16269"; // প্রয়োজনে নিজের গোপন পিন দিন
+    const ADMIN_PIN = "16269"; // চাইলে নিজের গোপন পিন দিন
+    const GIFT_TOP_LIMIT = 5;
+    const LOW_GLORY_RISK = 1500; // এর নিচে গ্লোরি থাকলে ওয়ার্নিং/বের হওয়ার ঝুঁকি
 
     const firebaseConfig = {
       apiKey: "AIzaSyA7odik8s5HWkXtaABHbx3fSvg9twWcMpI",
@@ -307,232 +164,198 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
+    const membersRef = db.ref("as_gamer_v2/members");
+    const noticeRef = db.ref("as_gamer_v2/notice");
 
-    const membersRef = db.ref("as_gamer/members");
-    const noticeRef = db.ref("as_gamer/notice");
+    let members = {};
+    let noticeText = "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
+    let isAdmin = sessionStorage.getItem("as_v2_admin") === "1";
 
-    let membersMap = {};
-    let currentNotice = "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
-    let currentFilter = "all";
-    let isLeader = sessionStorage.getItem("as_leader_auth") === "1";
-
-    function updateAuthUI() {
-      document.getElementById("loginPanel").classList.toggle("hidden", isLeader);
-      document.getElementById("adminPanel").classList.toggle("hidden", !isLeader);
-      render();
+    function keyFromUid(uid) {
+      return String(uid).trim().replace(/[.#$[\]/]/g, "_");
     }
 
-    function loginLeader() {
-      const pin = document.getElementById("pinInput").value.trim();
-      if (pin === LEADER_PIN) {
-        isLeader = true;
-        sessionStorage.setItem("as_leader_auth", "1");
-        document.getElementById("pinInput").value = "";
-        updateAuthUI();
+    function unlockAdmin() {
+      if (document.getElementById("pinField").value.trim() === ADMIN_PIN) {
+        isAdmin = true;
+        sessionStorage.setItem("as_v2_admin", "1");
+        document.getElementById("pinField").value = "";
+        syncAdminUI();
       } else {
-        alert("ভুল পিন! সঠিক লিডার পিন দিন।");
+        alert("ভুল পিন!");
       }
     }
 
-    function logoutLeader() {
-      isLeader = false;
-      sessionStorage.removeItem("as_leader_auth");
-      updateAuthUI();
+    function lockAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem("as_v2_admin");
+      syncAdminUI();
     }
 
-    function saveNotice() {
-      if (!isLeader) return alert("শুধু লিডার নির্দেশনা আপডেট করতে পারবেন।");
-      const text = document.getElementById("noticeInput").value.trim() || "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
-      noticeRef.set(text).then(() => {
-        alert("নির্দেশনা লাইভ আপডেট হয়েছে!");
-      }).catch(err => alert("সেভ করতে সমস্যা হয়েছে: " + err.message));
-    }
-
-    function setFilter(mode) {
-      currentFilter = mode;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("f-" + mode).classList.add("active");
+    function syncAdminUI() {
+      document.getElementById("adminLoginBox").classList.toggle("hidden", isAdmin);
+      document.getElementById("adminPanel").classList.toggle("hidden", !isAdmin);
       render();
     }
 
-    function sanitizeKey(uid, name) {
-      const raw = (uid || name || ("m_" + Date.now())).replace(/[.#$[\]/]/g, "_");
-      return raw;
-    }
+    // মেম্বার নিজে থেকে গ্লোরি সাবমিট করবে
+    function submitMemberGlory() {
+      const uid = document.getElementById("uUid").value.trim();
+      const glory = Number(document.getElementById("uGlory").value);
+      const proof = document.getElementById("uProof").value.trim();
+      const msgEl = document.getElementById("uMsg");
 
-    function saveMember() {
-      if (!isLeader) return alert("শুধু লিডার মেম্বার আপডেট করতে পারবেন।");
-
-      const uid = document.getElementById("uid").value.trim();
-      const name = document.getElementById("name").value.trim();
-      const prev = Number(document.getElementById("prev").value);
-      const curr = Number(document.getElementById("curr").value);
-      const target = Number(document.getElementById("target").value) || 5000;
-      const status = document.getElementById("status").value;
-
-      if (!name) {
-        alert("মেম্বারের নাম লিখুন");
+      if (!uid || isNaN(glory)) {
+        msgEl.style.color = "#ff7b72";
+        msgEl.innerText = "সঠিক UID এবং গ্লোরি লিখুন।";
         return;
       }
 
-      const key = sanitizeKey(uid, name);
-      membersRef.child(key).set({
-        key,
-        uid: uid || "N/A",
-        name,
-        prev,
-        curr,
-        target,
-        status
+      const k = keyFromUid(uid);
+      const existing = members[k] || {};
+      membersRef.child(k).set({
+        uid,
+        name: existing.name || ("UID " + uid),
+        glory,
+        state: existing.state || "online",
+        offDays: existing.offDays || 0,
+        proof,
+        updatedAt: Date.now()
       }).then(() => {
-        document.getElementById("uid").value = "";
-        document.getElementById("name").value = "";
-        document.getElementById("prev").value = "";
-        document.getElementById("curr").value = "";
-      }).catch(err => alert("আপডেট ব্যর্থ হয়েছে: " + err.message));
+        msgEl.style.color = "#3fb950";
+        msgEl.innerText = "আপনার গ্লোরি আপডেট ও হিসাব সম্পন্ন হয়েছে!";
+        document.getElementById("uUid").value = "";
+        document.getElementById("uGlory").value = "";
+        document.getElementById("uProof").value = "";
+      });
     }
 
-    function removeMember(key) {
-      if (!isLeader) return alert("শুধু লিডার মুছতে পারবেন।");
-      if (!confirm("এই মেম্বারকে লিস্ট থেকে মুছবেন?")) return;
-      membersRef.child(key).remove();
+    // অ্যাডমিন UID দিয়ে মেম্বার ও স্ট্যাটাস সেভ করবে
+    function saveByAdmin() {
+      if (!isAdmin) return;
+      const uid = document.getElementById("aUid").value.trim();
+      const name = document.getElementById("aName").value.trim();
+      const glory = Number(document.getElementById("aGlory").value || 0);
+      const state = document.getElementById("aState").value;
+      const offDays = state === "online" ? 0 : Number(document.getElementById("aOffDays").value || 1);
+      const msgEl = document.getElementById("aMsg");
+
+      if (!uid) {
+        msgEl.innerText = "UID দিন।";
+        return;
+      }
+
+      const k = keyFromUid(uid);
+      const prev = members[k] || {};
+      membersRef.child(k).set({
+        uid,
+        name: name || prev.name || ("UID " + uid),
+        glory,
+        state,
+        offDays,
+        proof: prev.proof || "",
+        updatedAt: Date.now()
+      }).then(() => {
+        msgEl.innerText = `UID ${uid} সেভ হয়েছে!`;
+        document.getElementById("aUid").value = "";
+        document.getElementById("aName").value = "";
+        document.getElementById("aGlory").value = "";
+        document.getElementById("aOffDays").value = "";
+      });
     }
 
-    function newWeek() {
-      if (!isLeader) return alert("শুধু লিডার নতুন সপ্তাহ শুরু করতে পারবেন।");
-      if (!confirm("নতুন সপ্তাহ শুরু করবেন? সবার বর্তমান গ্লোরি নতুন 'আগের গ্লোরি' হিসেবে সেট হবে।")) return;
-
+    function resetWeekGlory() {
+      if (!isAdmin) return;
+      if (!confirm("নতুন সপ্তাহের জন্য সবার গ্লোরি ০ করবেন?")) return;
       const updates = {};
-      Object.values(membersMap).forEach(m => {
-        updates[m.key + "/prev"] = Number(m.curr || 0);
+      Object.keys(members).forEach(k => {
+        updates[k + "/glory"] = 0;
       });
       membersRef.update(updates);
+      document.getElementById("aMsg").innerText = "নতুন সপ্তাহ শুরু হয়েছে (সবার গ্লোরি ০)।";
     }
 
-    function getStatusText(status) {
-      if (status === "gift") return "🎁 গিফট পাবে";
-      if (status === "kick") return "⚠️ বের করা হবে";
-      return "❌ গিফট পাবে না";
-    }
-
-    function getStatusBadgeClass(status) {
-      if (status === "gift") return "tag-gift";
-      if (status === "kick") return "tag-kick";
-      return "tag-nogift";
-    }
-
-    function getCalculated() {
-      return Object.values(membersMap).map(m => {
-        const prev = Number(m.prev || 0);
-        const curr = Number(m.curr || 0);
-        const target = Number(m.target || 5000);
-        const gained = curr - prev;
-        const due = Math.max(0, target - gained);
-        return {
-          ...m,
-          prev,
-          curr,
-          target,
-          gained,
-          due,
-          status: m.status || "nogift"
-        };
-      }).sort((a, b) => b.gained - a.gained);
-    }
-
-    function genFullReport() {
-      const calc = getCalculated();
-      if (calc.length === 0) {
-        document.getElementById("reportBox").value = "এখনো কোনো মেম্বার যুক্ত করা হয়নি।";
-        return;
-      }
-      let report = "🏆 *ᴬS™GAMER࿐ গিল্ড গ্লোরি রিপোর্ট* 🏆\n\n";
-      calc.forEach((m, i) => {
-        const dueTxt = m.due === 0 ? "✅ পূর্ণ" : `⏳ বাকি ${m.due}`;
-        report += `${i + 1}. ${m.name} (UID: ${m.uid})\n   গ্লোরি: ${m.gained}/${m.target} • ${dueTxt} • ${getStatusText(m.status)}\n`;
+    function saveNoticeByAdmin() {
+      if (!isAdmin) return;
+      const txt = document.getElementById("aNotice").value.trim() || "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
+      noticeRef.set(txt).then(() => {
+        document.getElementById("aMsg").innerText = "নির্দেশনা আপডেট হয়েছে।";
       });
-      document.getElementById("reportBox").value = report.trim();
     }
 
-    function genDueReport() {
-      const dueList = getCalculated().filter(m => m.due > 0);
-      if (dueList.length === 0) {
-        document.getElementById("reportBox").value = "🎉 সবার সাপ্তাহিক টার্গেট পূর্ণ হয়েছে!";
-        return;
-      }
-      let report = "⚠️ *ᴬS™GAMER࿐ টার্গেট বাকি থাকা মেম্বারদের লিস্ট* ⚠️\n\n";
-      dueList.forEach((m, i) => {
-        report += `${i + 1}. ${m.name} (UID: ${m.uid}) — বাকি ${m.due} (${getStatusText(m.status)})\n`;
+    function deleteMember(k) {
+      if (!isAdmin) return;
+      if (confirm("এই UID লিস্ট থেকে মুছবেন?")) membersRef.child(k).remove();
+    }
+
+    function getRankedList() {
+      return Object.entries(members)
+        .map(([k, v]) => ({ key: k, ...v, glory: Number(v.glory || 0), offDays: Number(v.offDays || 0) }))
+        .sort((a, b) => b.glory - a.glory)
+        .map((m, idx) => {
+          const rank = idx + 1;
+          const isGift = rank <= GIFT_TOP_LIMIT && m.glory > 0;
+          const isRisk = m.glory < LOW_GLORY_RISK || (m.state === "offline" && m.offDays >= 3);
+          return { ...m, rank, isGift, isRisk };
+        });
+    }
+
+    function copyTelegramSummary() {
+      const list = getRankedList();
+      let out = "📢 ᴬS™GAMER࿐ আপডেট\n" + noticeText + "\n\n🏆 লিডারবোর্ড:\n";
+      list.forEach(m => {
+        const tag = m.isGift ? "🎁 গিফট" : (m.isRisk ? "⚠️ বের হওয়ার ঝুঁকি" : "—");
+        const act = m.state === "online" ? "🟢 অনলাইন" : `⚫ অফলাইন (${m.offDays}d)`;
+        out += `#${m.rank} | UID: ${m.uid} | গ্লোরি: ${m.glory} | ${act} | ${tag}\n`;
       });
-      document.getElementById("reportBox").value = report.trim();
-    }
-
-    function copyReport() {
-      const box = document.getElementById("reportBox");
-      box.select();
-      document.execCommand("copy");
-      alert("রিপোর্ট কপি হয়েছে!");
+      navigator.clipboard?.writeText(out);
+      document.getElementById("aMsg").innerText = "টেলিগ্রামে পাঠানোর জন্য রিপোর্ট কপি হয়েছে!";
     }
 
     function render() {
-      document.getElementById("leaderNoticeView").innerText = currentNotice;
-      if (document.activeElement !== document.getElementById("noticeInput")) {
-        document.getElementById("noticeInput").value = currentNotice === "এখনো কোনো নির্দেশনা দেওয়া হয়নি।" ? "" : currentNotice;
+      document.getElementById("noticeBox").innerText = noticeText;
+      const listEl = document.getElementById("boardList");
+      const ranked = getRankedList();
+
+      if (!ranked.length) {
+        listEl.innerHTML = '<div class="meta">এখনো কোনো UID যুক্ত করা হয়নি।</div>';
+        return;
       }
 
-      const calc = getCalculated();
-      const totalGained = calc.reduce((sum, m) => sum + m.gained, 0);
-      const giftCount = calc.filter(m => m.status === "gift").length;
+      listEl.innerHTML = ranked.map(m => {
+        const actText = m.state === "online"
+          ? "🟢 অনলাইন"
+          : `⚫ অফলাইন (${m.offDays} দিন)`;
 
-      document.getElementById("totalMembers").innerText = calc.length;
-      document.getElementById("totalGained").innerText = totalGained;
-      document.getElementById("giftCount").innerText = giftCount;
+        let badge = '<span class="pill p-mid">সাধারণ</span>';
+        if (m.isGift) badge = '<span class="pill p-gift">🎁 গিফট পাবে (Top 5)</span>';
+        else if (m.isRisk) badge = '<span class="pill p-warn">⚠️ কম গ্লোরি / বের হওয়ার ঝুঁকি</span>';
 
-      let filtered = calc;
-      if (currentFilter === "gift") filtered = calc.filter(m => m.status === "gift");
-      if (currentFilter === "due") filtered = calc.filter(m => m.due > 0);
-      if (currentFilter === "kick") filtered = calc.filter(m => m.status === "kick");
-
-      const listEl = document.getElementById("list");
-      if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="sub">এই ক্যাটাগরিতে কোনো মেম্বার নেই।</div>';
-      } else {
-        listEl.innerHTML = filtered.map((m, i) => {
-          const rankMedal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
-          return `
-            <div class="member">
-              <div>
-                <div class="m-name">${rankMedal} ${m.name} <span class="m-uid">(UID: ${m.uid})</span></div>
-                <div class="m-meta">
-                  গ্লোরি: <b>${m.gained}</b> / ${m.target} •
-                  ${m.due === 0 ? '<span class="ok">টার্গেট পূর্ণ ✅</span>' : `<span class="due">বাকি ${m.due}</span>`}
-                </div>
-                <span class="tag ${getStatusBadgeClass(m.status)}">${getStatusText(m.status)}</span>
-              </div>
-              ${isLeader ? `<button class="btn-del" onclick="removeMember('${m.key}')">মুছুন</button>` : ""}
+        return `
+          <div class="item">
+            <div>
+              <div class="name">#${m.rank} ${m.name || ""} <span class="uid">(UID: ${m.uid})</span></div>
+              <div class="meta">গ্লোরি: <b>${m.glory}</b> • ${actText}</div>
+              ${badge}
             </div>
-          `;
-        }).join("");
-      }
-
-      genFullReport();
+            ${isAdmin ? `<button class="btn-red" onclick="deleteMember('${m.key}')">মুছুন</button>` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
-    membersRef.on("value", (snap) => {
-      membersMap = snap.val() || {};
-      document.getElementById("syncStatus").innerText = "● লাইভ সিঙ্ক";
-      render();
-    }, (err) => {
-      document.getElementById("syncStatus").innerText = "● ডাটাবেস ত্রুটি";
-      console.error(err);
-    });
-
-    noticeRef.on("value", (snap) => {
-      currentNotice = snap.val() || "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
+    membersRef.on("value", snap => {
+      members = snap.val() || {};
+      document.getElementById("statusDot").innerText = "● লাইভ সিঙ্ক";
       render();
     });
 
-    updateAuthUI();
+    noticeRef.on("value", snap => {
+      noticeText = snap.val() || "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
+      render();
+    });
+
+    syncAdminUI();
   </script>
 </body>
 </html>
