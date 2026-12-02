@@ -65,6 +65,7 @@
     .btn-blue { background: #1f6feb; color: #fff; }
     .btn-amber { background: #9e6a03; color: #fff; }
     .btn-red { background: #da3633; color: #fff; }
+    .btn-purple { background: #8957e5; color: #fff; }
     .btn-ghost { background: #1d2633; color: #e6edf3; border: 1px solid #2e3b4e; }
 
     .item {
@@ -92,6 +93,9 @@
       display: inline-block; padding: 2px 8px;
       border-radius: 999px; font-size: 10.5px; font-weight: 600;
     }
+    .p-leader { background: rgba(242, 204, 96, 0.2); color: #f2cc60; border: 1px solid rgba(242, 204, 96, 0.4); }
+    .p-officer { background: rgba(163, 113, 247, 0.2); color: #d2a8ff; border: 1px solid rgba(163, 113, 247, 0.4); }
+    .p-member { background: rgba(121, 192, 255, 0.14); color: #79c0ff; }
     .p-new { background: rgba(88,166,255,0.18); color: #79c0ff; }
     .p-gift { background: rgba(63,185,80,0.18); color: #3fb950; }
     .p-warn { background: rgba(248,81,73,0.2); color: #ff7b72; }
@@ -277,6 +281,7 @@
         weekGlory: 0,
         target: DEFAULT_TARGET,
         isNew: true,
+        role: "member",
         badgeTag: "",
         onlineState: "online",
         joinedAt: `${info.dateStr} ${info.timeStr}`,
@@ -308,6 +313,7 @@
         weekGlory,
         target,
         isNew: false,
+        role: old.role || "member",
         badgeTag: old.badgeTag || "",
         onlineState: old.onlineState || "online",
         joinedAt: old.joinedAt || `${info.dateStr} ${info.timeStr}`,
@@ -337,6 +343,11 @@
       });
       membersRef.update(updates);
       document.getElementById("aMsg").innerText = `সপ্তাহ #${info.weekNo} আপডেট হয়েছে!`;
+    }
+
+    function setRole(k, role) {
+      if (!isAdmin) return;
+      membersRef.child(k + "/role").set(role);
     }
 
     function setMemberTag(k, tag) {
@@ -390,6 +401,7 @@
         weekGlory,
         target,
         isNew: old.isNew || false,
+        role: old.role || "member",
         badgeTag: old.badgeTag || "",
         onlineState: old.onlineState || "online",
         joinedAt: old.joinedAt || `${info.dateStr} ${info.timeStr}`,
@@ -405,6 +417,28 @@
         document.getElementById("mWeekGlory").value = "";
         document.getElementById("mReq").value = "";
       });
+    }
+
+    function getRoleBadge(role, name, uid) {
+      if (role === "leader") {
+        return {
+          icon: "👑",
+          pill: '<span class="pill p-leader">👑 অ্যাক্টিভ লিডার</span>',
+          label: `${name || ""} <span class="uid">(UID: ${uid})</span>`
+        };
+      }
+      if (role === "officer") {
+        return {
+          icon: "🛡️",
+          pill: '<span class="pill p-officer">🛡️ অ্যাক্টিভ অফিসার</span>',
+          label: `${name || ""} <span class="uid">(UID: ${uid})</span>`
+        };
+      }
+      return {
+        icon: "🎮",
+        pill: '<span class="pill p-member">🎮 মেম্বার</span>',
+        label: `${name || ""} <span class="uid">(UID: ${uid})</span>`
+      };
     }
 
     function render() {
@@ -429,6 +463,8 @@
 
       box.innerHTML = list.map((m, idx) => {
         const rank = idx + 1;
+        const rInfo = getRoleBadge(m.role || "member", m.name, m.uid);
+
         const stateBadge = m.onlineState === "offline"
           ? '<span class="pill p-off">⚫ অফলাইন</span>'
           : '<span class="pill p-on">🟢 অনলাইন</span>';
@@ -440,6 +476,9 @@
 
         const adminBtns = isAdmin ? `
           <div class="admin-actions">
+            <button class="btn-amber mini-btn" onclick="setRole('${m.key}','leader')">👑 লিডার</button>
+            <button class="btn-purple mini-btn" onclick="setRole('${m.key}','officer')">🛡️ অফিসার</button>
+            <button class="btn-ghost mini-btn" onclick="setRole('${m.key}','member')">🎮 মেম্বার</button>
             <button class="btn-green mini-btn" onclick="setMemberTag('${m.key}','gift')">🎁 গিফট</button>
             <button class="btn-red mini-btn" onclick="setMemberTag('${m.key}','warning')">⚠️ ওয়ার্নিং</button>
             <button class="btn-ghost mini-btn" onclick="setMemberTag('${m.key}','online')">🟢 অনলাইন</button>
@@ -452,10 +491,10 @@
           <div class="item">
             <div class="item-top">
               <div>
-                <div class="name">#${rank} ${m.name || ""} <span class="uid">(UID: ${m.uid})</span></div>
+                <div class="name">#${rank} ${rInfo.icon} ${rInfo.label}</div>
                 <div class="sub-tag">সপ্তাহ #${m.weekNo || 1} • যুক্ত: ${m.joinedAt || "-"}</div>
               </div>
-              <div class="badges">${stateBadge}${newBadge}${customBadge}</div>
+              <div class="badges">${rInfo.pill}${stateBadge}${newBadge}${customBadge}</div>
             </div>
 
             <div class="glory-box">
