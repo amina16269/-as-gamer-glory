@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ᴬS™GAMER࿐ Guild Board</title>
+  <title>ᴬS™GAMER࿐ গিল্ড লিডারবোর্ড</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; padding: 12px; background: #0b0f17; color: #f0f6fc; }
-    .wrap { max-width: 480px; margin: 0 auto; }
+    .wrap { max-width: 490px; margin: 0 auto; }
     .card {
       background: #131a24;
       border: 1px solid #243042;
@@ -23,12 +23,33 @@
       border: 1px solid rgba(63, 185, 80, 0.35);
       padding: 4px 8px; border-radius: 999px; white-space: nowrap;
     }
-    .notice {
-      margin-top: 8px; padding: 10px 12px; border-radius: 10px;
-      background: rgba(88, 166, 255, 0.08); border-left: 3px solid #58a6ff;
-      font-size: 13px; white-space: pre-line; line-height: 1.45;
+    .notice-corner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(88, 166, 255, 0.08);
+      border-left: 4px solid #58a6ff;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-line;
     }
-    .title { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .rule-banner {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(210, 153, 34, 0.14);
+      border: 1px solid rgba(210, 153, 34, 0.4);
+      color: #f2cc60;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .title {
+      font-size: 14px; font-weight: 700; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .sub-tag { font-size: 11px; color: #8b949e; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .full { grid-column: 1 / -1; }
     input, select, textarea {
@@ -37,108 +58,143 @@
     }
     .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
     button {
-      flex: 1; padding: 10px; border: none; border-radius: 10px;
-      font-weight: 600; font-size: 12.5px; cursor: pointer;
+      flex: 1; padding: 9px 10px; border: none; border-radius: 10px;
+      font-weight: 600; font-size: 12px; cursor: pointer;
     }
     .btn-green { background: #238636; color: #fff; }
     .btn-blue { background: #1f6feb; color: #fff; }
     .btn-amber { background: #9e6a03; color: #fff; }
-    .btn-red { background: #da3633; color: #fff; flex: 0; padding: 6px 10px; font-size: 11.5px; }
+    .btn-red { background: #da3633; color: #fff; }
     .btn-ghost { background: #1d2633; color: #e6edf3; border: 1px solid #2e3b4e; }
 
     .item {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 10px 4px; border-bottom: 1px solid #1f2938;
+      padding: 10px 6px;
+      border-bottom: 1px solid #1f2938;
     }
     .item:last-child { border-bottom: none; }
+    .item-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
     .name { font-weight: 700; font-size: 13.5px; }
     .uid { color: #79c0ff; font-size: 11.5px; }
-    .meta { font-size: 12px; color: #9da7b3; margin-top: 3px; }
-    .pill {
-      display: inline-block; margin-top: 4px; padding: 2px 8px;
-      border-radius: 999px; font-size: 11px; font-weight: 600;
+    .glory-box {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: #0b0f17;
+      border: 1px solid #1e293b;
+      font-size: 11.5px;
+      color: #c9d1d9;
+      line-height: 1.5;
     }
-    .p-gift { background: rgba(63,185,80,0.16); color: #3fb950; }
-    .p-warn { background: rgba(248,81,73,0.16); color: #ff7b72; }
-    .p-mid { background: rgba(139,148,158,0.16); color: #c9d1d9; }
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+    .pill {
+      display: inline-block; padding: 2px 8px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 600;
+    }
+    .p-new { background: rgba(88,166,255,0.18); color: #79c0ff; }
+    .p-gift { background: rgba(63,185,80,0.18); color: #3fb950; }
+    .p-warn { background: rgba(248,81,73,0.2); color: #ff7b72; }
+    .p-on { background: rgba(63,185,80,0.14); color: #56d364; }
+    .p-off { background: rgba(139,148,158,0.18); color: #9da7b3; }
+
+    .admin-actions {
+      display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px;
+    }
+    .mini-btn {
+      flex: 0; padding: 5px 8px; font-size: 11px; border-radius: 8px;
+    }
     .msg { font-size: 12px; color: #3fb950; margin-top: 6px; min-height: 16px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- Header & Leader Notice -->
+    <!-- Header + Leader Direction Corner -->
     <div class="card">
       <div class="top">
-        <h1>ᴬS™GAMER࿐ গিল্ড বোর্ড</h1>
+        <h1>ᴬS™GAMER࿐ লিডারবোর্ড</h1>
         <span class="live" id="statusDot">● লাইভ</span>
       </div>
-      <div class="notice" id="noticeBox">এখনো কোনো নির্দেশনা দেওয়া হয়নি।</div>
+      <div class="notice-corner" id="noticeBox">📌 লিডারের নির্দেশনা: এখনো কোনো নির্দেশনা দেওয়া হয়নি।</div>
     </div>
 
-    <!-- Live Leaderboard (Auto Gift Top 5 & Auto Low-Glory Warning) -->
+    <!-- Leaderboard List -->
     <div class="card">
       <div class="title">
-        <span>🏆 লিডারবোর্ড</span>
-        <span class="uid" id="ruleHint">Top 5 গিফট • <1500 ঝুঁকি</span>
+        <span>🏆 গিল্ড মেম্বার লিস্ট</span>
+        <span class="sub-tag">টার্গেট: <span id="targetLabel">5000</span></span>
       </div>
-      <div id="boardList"><div class="meta">ডাটা লোড হচ্ছে...</div></div>
+      <div class="rule-banner">
+        🎁 প্রতিটা মেম্বারের ক্ষেত্রে প্রতি সপ্তাহে মিনিমাম ৫,০০০ গ্লোরি করতে হবে। সর্বোচ্চ গ্লোরিদাতা পাবে পুরস্কার বা গিফট।
+      </div>
+      <div id="boardList"><div class="sub-tag">ডাটা লোড হচ্ছে...</div></div>
     </div>
 
-    <!-- Member Self Glory Update -->
+    <!-- Member Self Glory Update & Remaining Calculation -->
     <div class="card">
-      <div class="title">🎯 মেম্বার গ্লোরি আপডেট দিন</div>
+      <div class="title">🎯 মেম্বার গ্লোরি আপডেট ও হিসাব</div>
       <div class="grid">
-        <input id="uUid" placeholder="আপনার UID" />
-        <input id="uGlory" type="number" placeholder="এই সপ্তাহের গ্লোরি" />
-        <input id="uProof" class="full" placeholder="স্ক্রিনশট বা প্রুফ লিংক / নোট (ঐচ্ছিক)" />
+        <input id="mUid" placeholder="আপনার UID" />
+        <input id="mWeekGlory" type="number" placeholder="এই সপ্তাহের গ্লোরি" />
+        <input id="mReq" class="full" placeholder="প্রয়োজন বা প্রুফ/নোট (ঐচ্ছিক)" />
       </div>
       <div class="row">
-        <button class="btn-blue" onclick="submitMemberGlory()">গ্লোরি সাবমিট করুন</button>
+        <button class="btn-blue" onclick="memberUpdateGlory()">গ্লোরি আপডেট দিন</button>
       </div>
-      <div class="msg" id="uMsg"></div>
+      <div class="msg" id="mCalcMsg"></div>
     </div>
 
-    <!-- Admin PIN Login & Clean Controls -->
+    <!-- Admin PIN Gate & Controls -->
     <div class="card">
-      <div id="adminLoginBox">
+      <div id="pinBox">
         <div class="title">🔐 অ্যাডমিন পিন</div>
         <div class="grid">
-          <input id="pinField" class="full" type="password" placeholder="গোপন পিন লিখুন" />
+          <input id="pinInput" class="full" type="password" placeholder="অ্যাডমিন পিন লিখুন" />
         </div>
         <div class="row">
-          <button class="btn-ghost" onclick="unlockAdmin()">অ্যাডমিন খুলুন</button>
+          <button class="btn-ghost" onclick="openAdmin()">অ্যাডমিন খুলুন</button>
         </div>
       </div>
 
-      <div id="adminPanel" class="hidden">
+      <div id="adminArea" class="hidden">
         <div class="title">
           <span>👑 অ্যাডমিন কন্ট্রোল</span>
-          <button class="btn-ghost" style="flex:0; padding:5px 10px;" onclick="lockAdmin()">লক</button>
+          <button class="btn-ghost mini-btn" onclick="closeAdmin()">লক</button>
         </div>
 
-        <div class="grid">
-          <input id="aUid" placeholder="মেম্বার UID" />
-          <input id="aName" placeholder="নাম (ঐচ্ছিক)" />
-          <input id="aGlory" type="number" placeholder="গ্লোরি" />
-          <select id="aState">
-            <option value="online">🟢 অনলাইন</option>
-            <option value="offline">⚫ অফলাইন</option>
-          </select>
-          <input id="aOffDays" class="full" type="number" placeholder="কতদিন ধরে অফলাইন (অনলাইন হলে 0)" />
+        <!-- 1. New Member Add -->
+        <div class="sub-tag" style="margin-top:6px;">➕ নতুন মেম্বার যুক্ত করুন</div>
+        <div class="grid" style="margin-top:4px;">
+          <input id="newUid" placeholder="নতুন মেম্বারের UID" />
+          <input id="newName" placeholder="নাম / আইডি (ঐচ্ছিক)" />
         </div>
         <div class="row">
-          <button class="btn-green" onclick="saveByAdmin()">UID সেভ / আপডেট</button>
-          <button class="btn-amber" onclick="resetWeekGlory()">নতুন সপ্তাহ (০)</button>
+          <button class="btn-green" onclick="addNewMember()">নতুন মেম্বার সেভ</button>
         </div>
 
-        <div class="row">
-          <textarea id="aNotice" rows="2" placeholder="লিডারের নির্দেশনা লিখুন..."></textarea>
+        <!-- 2. Old / Running Member Glory Update -->
+        <div class="sub-tag" style="margin-top:12px;">📊 মেম্বার গ্লোরি আপডেট (আগের ও এই সপ্তাহের)</div>
+        <div class="grid" style="margin-top:4px;">
+          <input id="upUid" placeholder="মেম্বারের UID" />
+          <input id="upTarget" type="number" placeholder="টার্গেট (ডিফল্ট 5000)" />
+          <input id="upPrev" type="number" placeholder="আগের গ্লোরি" />
+          <input id="upWeek" type="number" placeholder="এই সপ্তাহের গ্লোরি" />
         </div>
         <div class="row">
-          <button class="btn-blue" onclick="saveNoticeByAdmin()">নির্দেশনা সেভ</button>
-          <button class="btn-ghost" onclick="copyTelegramSummary()">টেলিগ্রাম কপি</button>
+          <button class="btn-blue" onclick="adminUpdateGlory()">গ্লোরি হিসাব ও সেভ</button>
+          <button class="btn-amber" onclick="startNewWeek()">নতুন সপ্তাহ</button>
         </div>
+
+        <!-- 3. Leader Notice -->
+        <div class="sub-tag" style="margin-top:12px;">📢 লিডারের নির্দেশনা</div>
+        <div class="row" style="margin-top:4px;">
+          <textarea id="noticeInput" rows="2" placeholder="লিডার যা নির্দেশনা দেবেন তা এখানে লিখুন..."></textarea>
+        </div>
+        <div class="row">
+          <button class="btn-ghost" onclick="saveNotice()">নির্দেশনা সেভ করুন</button>
+        </div>
+
         <div class="msg" id="aMsg"></div>
       </div>
     </div>
@@ -147,9 +203,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
-    const ADMIN_PIN = "16269"; // চাইলে নিজের গোপন পিন দিন
-    const GIFT_TOP_LIMIT = 5;
-    const LOW_GLORY_RISK = 1500; // এর নিচে গ্লোরি থাকলে ওয়ার্নিং/বের হওয়ার ঝুঁকি
+    const ADMIN_PIN = "16269";
+    const DEFAULT_TARGET = 5000;
 
     const firebaseConfig = {
       apiKey: "AIzaSyA7odik8s5HWkXtaABHbx3fSvg9twWcMpI",
@@ -164,181 +219,251 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-    const membersRef = db.ref("as_gamer_v2/members");
-    const noticeRef = db.ref("as_gamer_v2/notice");
+    const membersRef = db.ref("as_gamer_v3/members");
+    const noticeRef = db.ref("as_gamer_v3/notice");
 
     let members = {};
-    let noticeText = "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
-    let isAdmin = sessionStorage.getItem("as_v2_admin") === "1";
+    let notice = "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
+    let isAdmin = sessionStorage.getItem("as_v3_admin") === "1";
 
-    function keyFromUid(uid) {
+    function uidKey(uid) {
       return String(uid).trim().replace(/[.#$[\]/]/g, "_");
     }
 
-    function unlockAdmin() {
-      if (document.getElementById("pinField").value.trim() === ADMIN_PIN) {
+    function nowInfo() {
+      const d = new Date();
+      const dateStr = d.toLocaleDateString("bn-BD");
+      const timeStr = d.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+      const firstJan = new Date(d.getFullYear(), 0, 1);
+      const weekNo = Math.ceil((((d - firstJan) / 86400000) + firstJan.getDay() + 1) / 7);
+      return { dateStr, timeStr, weekNo, ts: Date.now() };
+    }
+
+    function openAdmin() {
+      if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
         isAdmin = true;
-        sessionStorage.setItem("as_v2_admin", "1");
-        document.getElementById("pinField").value = "";
-        syncAdminUI();
+        sessionStorage.setItem("as_v3_admin", "1");
+        document.getElementById("pinInput").value = "";
+        syncAdmin();
       } else {
-        alert("ভুল পিন!");
+        alert("ভুল অ্যাডমিন পিন!");
       }
     }
 
-    function lockAdmin() {
+    function closeAdmin() {
       isAdmin = false;
-      sessionStorage.removeItem("as_v2_admin");
-      syncAdminUI();
+      sessionStorage.removeItem("as_v3_admin");
+      syncAdmin();
     }
 
-    function syncAdminUI() {
-      document.getElementById("adminLoginBox").classList.toggle("hidden", isAdmin);
-      document.getElementById("adminPanel").classList.toggle("hidden", !isAdmin);
+    function syncAdmin() {
+      document.getElementById("pinBox").classList.toggle("hidden", isAdmin);
+      document.getElementById("adminArea").classList.toggle("hidden", !isAdmin);
       render();
     }
 
-    // মেম্বার নিজে থেকে গ্লোরি সাবমিট করবে
-    function submitMemberGlory() {
-      const uid = document.getElementById("uUid").value.trim();
-      const glory = Number(document.getElementById("uGlory").value);
-      const proof = document.getElementById("uProof").value.trim();
-      const msgEl = document.getElementById("uMsg");
+    function addNewMember() {
+      if (!isAdmin) return;
+      const uid = document.getElementById("newUid").value.trim();
+      const name = document.getElementById("newName").value.trim();
+      if (!uid) return alert("নতুন মেম্বারের UID দিন।");
 
-      if (!uid || isNaN(glory)) {
-        msgEl.style.color = "#ff7b72";
-        msgEl.innerText = "সঠিক UID এবং গ্লোরি লিখুন।";
-        return;
-      }
-
-      const k = keyFromUid(uid);
-      const existing = members[k] || {};
+      const info = nowInfo();
+      const k = uidKey(uid);
       membersRef.child(k).set({
         uid,
-        name: existing.name || ("UID " + uid),
-        glory,
-        state: existing.state || "online",
-        offDays: existing.offDays || 0,
-        proof,
-        updatedAt: Date.now()
+        name: name || ("UID " + uid),
+        prevGlory: 0,
+        weekGlory: 0,
+        target: DEFAULT_TARGET,
+        isNew: true,
+        badgeTag: "",
+        onlineState: "online",
+        joinedAt: `${info.dateStr} ${info.timeStr}`,
+        weekNo: info.weekNo,
+        updatedAt: info.ts
       }).then(() => {
-        msgEl.style.color = "#3fb950";
-        msgEl.innerText = "আপনার গ্লোরি আপডেট ও হিসাব সম্পন্ন হয়েছে!";
-        document.getElementById("uUid").value = "";
-        document.getElementById("uGlory").value = "";
-        document.getElementById("uProof").value = "";
+        document.getElementById("newUid").value = "";
+        document.getElementById("newName").value = "";
+        document.getElementById("aMsg").innerText = `নতুন মেম্বার UID ${uid} সেভ হয়েছে (${info.dateStr} ${info.timeStr})।`;
       });
     }
 
-    // অ্যাডমিন UID দিয়ে মেম্বার ও স্ট্যাটাস সেভ করবে
-    function saveByAdmin() {
+    function adminUpdateGlory() {
       if (!isAdmin) return;
-      const uid = document.getElementById("aUid").value.trim();
-      const name = document.getElementById("aName").value.trim();
-      const glory = Number(document.getElementById("aGlory").value || 0);
-      const state = document.getElementById("aState").value;
-      const offDays = state === "online" ? 0 : Number(document.getElementById("aOffDays").value || 1);
-      const msgEl = document.getElementById("aMsg");
+      const uid = document.getElementById("upUid").value.trim();
+      if (!uid) return alert("মেম্বারের UID দিন।");
 
-      if (!uid) {
-        msgEl.innerText = "UID দিন।";
-        return;
-      }
+      const k = uidKey(uid);
+      const old = members[k] || {};
+      const prevGlory = document.getElementById("upPrev").value === "" ? Number(old.prevGlory || 0) : Number(document.getElementById("upPrev").value);
+      const weekGlory = document.getElementById("upWeek").value === "" ? Number(old.weekGlory || 0) : Number(document.getElementById("upWeek").value);
+      const target = Number(document.getElementById("upTarget").value || old.target || DEFAULT_TARGET);
+      const info = nowInfo();
 
-      const k = keyFromUid(uid);
-      const prev = members[k] || {};
       membersRef.child(k).set({
         uid,
-        name: name || prev.name || ("UID " + uid),
-        glory,
-        state,
-        offDays,
-        proof: prev.proof || "",
-        updatedAt: Date.now()
+        name: old.name || ("UID " + uid),
+        prevGlory,
+        weekGlory,
+        target,
+        isNew: false,
+        badgeTag: old.badgeTag || "",
+        onlineState: old.onlineState || "online",
+        joinedAt: old.joinedAt || `${info.dateStr} ${info.timeStr}`,
+        weekNo: info.weekNo,
+        updatedAt: info.ts
       }).then(() => {
-        msgEl.innerText = `UID ${uid} সেভ হয়েছে!`;
-        document.getElementById("aUid").value = "";
-        document.getElementById("aName").value = "";
-        document.getElementById("aGlory").value = "";
-        document.getElementById("aOffDays").value = "";
+        document.getElementById("upUid").value = "";
+        document.getElementById("upPrev").value = "";
+        document.getElementById("upWeek").value = "";
+        document.getElementById("upTarget").value = "";
+        document.getElementById("aMsg").innerText = `UID ${uid} এর গ্লোরি ও সর্বমোট হিসাব আপডেট হয়েছে।`;
       });
     }
 
-    function resetWeekGlory() {
+    function startNewWeek() {
       if (!isAdmin) return;
-      if (!confirm("নতুন সপ্তাহের জন্য সবার গ্লোরি ০ করবেন?")) return;
+      if (!confirm("নতুন সপ্তাহ শুরু করবেন? এই সপ্তাহের গ্লোরি আগের গ্লোরিতে যোগ হবে এবং নতুন সপ্তাহের গ্লোরি ০ হবে।")) return;
+      const info = nowInfo();
       const updates = {};
-      Object.keys(members).forEach(k => {
-        updates[k + "/glory"] = 0;
+      Object.entries(members).forEach(([k, m]) => {
+        const total = Number(m.prevGlory || 0) + Number(m.weekGlory || 0);
+        updates[k + "/prevGlory"] = total;
+        updates[k + "/weekGlory"] = 0;
+        updates[k + "/isNew"] = false;
+        updates[k + "/weekNo"] = info.weekNo;
+        updates[k + "/updatedAt"] = info.ts;
       });
       membersRef.update(updates);
-      document.getElementById("aMsg").innerText = "নতুন সপ্তাহ শুরু হয়েছে (সবার গ্লোরি ০)।";
+      document.getElementById("aMsg").innerText = `সপ্তাহ #${info.weekNo} আপডেট হয়েছে!`;
     }
 
-    function saveNoticeByAdmin() {
+    function setMemberTag(k, tag) {
       if (!isAdmin) return;
-      const txt = document.getElementById("aNotice").value.trim() || "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
+      const updates = {};
+      if (tag === "online" || tag === "offline") {
+        updates[k + "/onlineState"] = tag;
+      } else {
+        updates[k + "/badgeTag"] = members[k]?.badgeTag === tag ? "" : tag;
+      }
+      membersRef.update(updates);
+    }
+
+    function removeUid(k) {
+      if (!isAdmin) return;
+      if (confirm("এই UID মুছবেন?")) membersRef.child(k).remove();
+    }
+
+    function saveNotice() {
+      if (!isAdmin) return;
+      const txt = document.getElementById("noticeInput").value.trim() || "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
       noticeRef.set(txt).then(() => {
-        document.getElementById("aMsg").innerText = "নির্দেশনা আপডেট হয়েছে।";
+        document.getElementById("aMsg").innerText = "নির্দেশনা লিডারবোর্ডে প্রকাশ হয়েছে।";
       });
     }
 
-    function deleteMember(k) {
-      if (!isAdmin) return;
-      if (confirm("এই UID লিস্ট থেকে মুছবেন?")) membersRef.child(k).remove();
-    }
+    function memberUpdateGlory() {
+      const uid = document.getElementById("mUid").value.trim();
+      const weekGlory = Number(document.getElementById("mWeekGlory").value);
+      const reqNote = document.getElementById("mReq").value.trim();
+      const msgEl = document.getElementById("mCalcMsg");
 
-    function getRankedList() {
-      return Object.entries(members)
-        .map(([k, v]) => ({ key: k, ...v, glory: Number(v.glory || 0), offDays: Number(v.offDays || 0) }))
-        .sort((a, b) => b.glory - a.glory)
-        .map((m, idx) => {
-          const rank = idx + 1;
-          const isGift = rank <= GIFT_TOP_LIMIT && m.glory > 0;
-          const isRisk = m.glory < LOW_GLORY_RISK || (m.state === "offline" && m.offDays >= 3);
-          return { ...m, rank, isGift, isRisk };
-        });
-    }
+      if (!uid || isNaN(weekGlory)) {
+        msgEl.style.color = "#ff7b72";
+        msgEl.innerText = "আপনার সঠিক UID এবং এই সপ্তাহের গ্লোরি লিখুন।";
+        return;
+      }
 
-    function copyTelegramSummary() {
-      const list = getRankedList();
-      let out = "📢 ᴬS™GAMER࿐ আপডেট\n" + noticeText + "\n\n🏆 লিডারবোর্ড:\n";
-      list.forEach(m => {
-        const tag = m.isGift ? "🎁 গিফট" : (m.isRisk ? "⚠️ বের হওয়ার ঝুঁকি" : "—");
-        const act = m.state === "online" ? "🟢 অনলাইন" : `⚫ অফলাইন (${m.offDays}d)`;
-        out += `#${m.rank} | UID: ${m.uid} | গ্লোরি: ${m.glory} | ${act} | ${tag}\n`;
+      const k = uidKey(uid);
+      const old = members[k] || {};
+      const prevGlory = Number(old.prevGlory || 0);
+      const target = Number(old.target || DEFAULT_TARGET);
+      const totalGlory = prevGlory + weekGlory;
+      const remaining = Math.max(0, target - weekGlory);
+      const info = nowInfo();
+
+      membersRef.child(k).set({
+        uid,
+        name: old.name || ("UID " + uid),
+        prevGlory,
+        weekGlory,
+        target,
+        isNew: old.isNew || false,
+        badgeTag: old.badgeTag || "",
+        onlineState: old.onlineState || "online",
+        joinedAt: old.joinedAt || `${info.dateStr} ${info.timeStr}`,
+        weekNo: info.weekNo,
+        memberNote: reqNote,
+        updatedAt: info.ts
+      }).then(() => {
+        msgEl.style.color = "#3fb950";
+        msgEl.innerText = remaining === 0
+          ? `আপনার গ্লোরি (${weekGlory}) লিডারবোর্ডে যুক্ত হয়েছে! টার্গেট পূর্ণ ✅ (সর্বমোট: ${totalGlory})`
+          : `গ্লোরি যুক্ত হয়েছে! আপনার আর ${remaining} গ্লোরি প্রয়োজন (সর্বমোট: ${totalGlory})`;
+        document.getElementById("mUid").value = "";
+        document.getElementById("mWeekGlory").value = "";
+        document.getElementById("mReq").value = "";
       });
-      navigator.clipboard?.writeText(out);
-      document.getElementById("aMsg").innerText = "টেলিগ্রামে পাঠানোর জন্য রিপোর্ট কপি হয়েছে!";
     }
 
     function render() {
-      document.getElementById("noticeBox").innerText = noticeText;
-      const listEl = document.getElementById("boardList");
-      const ranked = getRankedList();
+      document.getElementById("noticeBox").innerText = "📌 লিডারের নির্দেশনা:\n" + notice;
 
-      if (!ranked.length) {
-        listEl.innerHTML = '<div class="meta">এখনো কোনো UID যুক্ত করা হয়নি।</div>';
+      const list = Object.entries(members)
+        .map(([k, v]) => {
+          const prevGlory = Number(v.prevGlory || 0);
+          const weekGlory = Number(v.weekGlory || 0);
+          const totalGlory = prevGlory + weekGlory;
+          const target = Number(v.target || DEFAULT_TARGET);
+          const remaining = Math.max(0, target - weekGlory);
+          return { key: k, ...v, prevGlory, weekGlory, totalGlory, target, remaining };
+        })
+        .sort((a, b) => b.totalGlory - a.totalGlory);
+
+      const box = document.getElementById("boardList");
+      if (!list.length) {
+        box.innerHTML = '<div class="sub-tag">এখনো কোনো মেম্বার যুক্ত করা হয়নি।</div>';
         return;
       }
 
-      listEl.innerHTML = ranked.map(m => {
-        const actText = m.state === "online"
-          ? "🟢 অনলাইন"
-          : `⚫ অফলাইন (${m.offDays} দিন)`;
+      box.innerHTML = list.map((m, idx) => {
+        const rank = idx + 1;
+        const stateBadge = m.onlineState === "offline"
+          ? '<span class="pill p-off">⚫ অফলাইন</span>'
+          : '<span class="pill p-on">🟢 অনলাইন</span>';
 
-        let badge = '<span class="pill p-mid">সাধারণ</span>';
-        if (m.isGift) badge = '<span class="pill p-gift">🎁 গিফট পাবে (Top 5)</span>';
-        else if (m.isRisk) badge = '<span class="pill p-warn">⚠️ কম গ্লোরি / বের হওয়ার ঝুঁকি</span>';
+        const newBadge = m.isNew ? '<span class="pill p-new">🆕 নতুন মেম্বার</span>' : "";
+        let customBadge = "";
+        if (m.badgeTag === "gift") customBadge = '<span class="pill p-gift">🎁 গিফট</span>';
+        if (m.badgeTag === "warning") customBadge = '<span class="pill p-warn">⚠️ ওয়ার্নিং</span>';
+
+        const adminBtns = isAdmin ? `
+          <div class="admin-actions">
+            <button class="btn-green mini-btn" onclick="setMemberTag('${m.key}','gift')">🎁 গিফট</button>
+            <button class="btn-red mini-btn" onclick="setMemberTag('${m.key}','warning')">⚠️ ওয়ার্নিং</button>
+            <button class="btn-ghost mini-btn" onclick="setMemberTag('${m.key}','online')">🟢 অনলাইন</button>
+            <button class="btn-ghost mini-btn" onclick="setMemberTag('${m.key}','offline')">⚫ অফলাইন</button>
+            <button class="btn-red mini-btn" onclick="removeUid('${m.key}')">মুছুন</button>
+          </div>
+        ` : "";
 
         return `
           <div class="item">
-            <div>
-              <div class="name">#${m.rank} ${m.name || ""} <span class="uid">(UID: ${m.uid})</span></div>
-              <div class="meta">গ্লোরি: <b>${m.glory}</b> • ${actText}</div>
-              ${badge}
+            <div class="item-top">
+              <div>
+                <div class="name">#${rank} ${m.name || ""} <span class="uid">(UID: ${m.uid})</span></div>
+                <div class="sub-tag">সপ্তাহ #${m.weekNo || 1} • যুক্ত: ${m.joinedAt || "-"}</div>
+              </div>
+              <div class="badges">${stateBadge}${newBadge}${customBadge}</div>
             </div>
-            ${isAdmin ? `<button class="btn-red" onclick="deleteMember('${m.key}')">মুছুন</button>` : ""}
+
+            <div class="glory-box">
+              আগের গ্লোরি: <b>${m.prevGlory}</b> • এই সপ্তাহের গ্লোরি: <b>${m.weekGlory}</b> • সর্বমোট: <b>${m.totalGlory}</b><br/>
+              বাকি গ্লোরি: <b>${m.remaining}</b> / ${m.target}
+            </div>
+
+            ${adminBtns}
           </div>
         `;
       }).join("");
@@ -351,11 +476,11 @@
     });
 
     noticeRef.on("value", snap => {
-      noticeText = snap.val() || "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
+      notice = snap.val() || "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
       render();
     });
 
-    syncAdminUI();
+    syncAdmin();
   </script>
 </body>
 </html>
