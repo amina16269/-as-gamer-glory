@@ -13,55 +13,101 @@
       border-radius: 16px; padding: 13px; margin-bottom: 12px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.28);
     }
-    .guild-hero {
-      background: linear-gradient(135deg, rgba(31, 111, 235, 0.25), rgba(137, 87, 229, 0.16));
-      border: 1px solid rgba(88, 166, 255, 0.45);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+
+    /* Yellow-circled Free Fire Guild Card Style */
+    .ff-crest-card {
+      background: linear-gradient(180deg, #171c2e 0%, #0e1320 65%, #191426 100%);
+      border: 1.5px solid rgba(242, 204, 96, 0.45);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      position: relative;
     }
-    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .guild-big-name {
-      margin: 0; font-size: 24px; font-weight: 800; color: #ffffff;
-      letter-spacing: 0.4px; line-height: 1.25;
-      text-shadow: 0 2px 10px rgba(88, 166, 255, 0.35);
+    .crest-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .live {
       font-size: 11px; color: #3fb950;
       background: rgba(63, 185, 80, 0.16); border: 1px solid rgba(63, 185, 80, 0.4);
       padding: 4px 8px; border-radius: 999px; white-space: nowrap;
     }
-    .ff-level-panel {
-      margin-top: 12px; background: #0a0e16; border: 1px solid #263449;
-      border-radius: 12px; padding: 11px 12px;
+    .crest-center {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(25, 34, 54, 0.9), rgba(13, 18, 30, 0.96));
+      border: 1px solid #2a3952;
+      border-radius: 15px;
+      padding: 14px 12px;
     }
-    .ff-level-top {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
+    .guild-tap-name {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      text-shadow: 0 2px 12px rgba(242, 204, 96, 0.35);
     }
-    .ff-badge-lv {
-      background: rgba(242, 204, 96, 0.18); color: #f2cc60;
-      border: 1px solid rgba(242, 204, 96, 0.45);
-      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    .guild-id-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: #b8c2d1;
+      font-weight: 600;
     }
-    .ff-need-txt { font-size: 11.5px; color: #79c0ff; font-weight: 700; }
-    .ff-glory-line { font-size: 14px; font-weight: 800; color: #ffffff; margin-bottom: 7px; }
+    .maintain-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(242, 204, 96, 0.14);
+      border: 1px solid rgba(242, 204, 96, 0.38);
+      color: #f7dc88;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .glory-pair-line {
+      margin-top: 8px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffdf78;
+    }
+    .level-ribbon {
+      display: inline-block;
+      margin-top: 8px;
+      background: linear-gradient(90deg, #9e2a2b, #d62828);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
     .progress-track {
-      width: 100%; height: 9px; background: #1b2432;
+      width: 100%; height: 8px; background: #182130;
       border-radius: 999px; overflow: hidden; border: 1px solid #2b384c;
+      margin-top: 10px;
     }
     .progress-fill {
       height: 100%; width: 0%;
       background: linear-gradient(90deg, #1f6feb, #58a6ff, #f2cc60);
       border-radius: 999px; transition: width 0.35s ease;
     }
-    .ff-sub-meta {
+    .crest-meta {
       display: flex; justify-content: space-between; gap: 8px;
-      margin-top: 7px; font-size: 11px; color: #9da7b3; flex-wrap: wrap;
+      margin-top: 8px; font-size: 11px; color: #9da7b3; flex-wrap: wrap;
     }
     .notice-corner {
       margin-top: 10px; padding: 10px 12px; border-radius: 10px;
       background: rgba(88, 166, 255, 0.08); border-left: 4px solid #58a6ff;
       font-size: 13px; line-height: 1.45; white-space: pre-line;
     }
+
     .rule-banner {
       margin-bottom: 10px; padding: 10px 12px; border-radius: 10px;
       background: rgba(210, 153, 34, 0.15); border: 1px solid rgba(210, 153, 34, 0.45);
@@ -91,7 +137,11 @@
     .btn-purple { background: #8957e5; color: #fff; }
     .btn-ghost { background: #1a2230; color: #e6edf3; border: 1px solid #2d3a4e; }
 
-    /* Premium Leaderboard Row */
+    .monday-box {
+      margin-top: 10px; padding: 11px; border-radius: 12px;
+      background: #0b1019; border: 1px solid rgba(242, 204, 96, 0.45);
+    }
+
     .pro-item {
       background: linear-gradient(180deg, rgba(22, 30, 44, 0.9), rgba(13, 18, 28, 0.95));
       border: 1px solid #253347; border-radius: 13px;
@@ -100,19 +150,31 @@
     .pro-item:last-child { margin-bottom: 0; }
     .pro-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .pro-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .flag-box {
-      width: 34px; height: 34px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px; flex-shrink: 0;
-      background: #0a0e16; border: 1px solid #2d3b50;
+
+    .role-icon-box {
+      min-width: 44px; height: 42px; padding: 0 6px; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0; background: #0a0e16; border: 1px solid #2d3b50; gap: 1px;
     }
-    .flag-leader { background: rgba(242, 204, 96, 0.2); border-color: #f2cc60; }
-    .flag-officer { background: rgba(163, 113, 247, 0.2); border-color: #d2a8ff; }
-    .flag-special { background: rgba(88, 166, 255, 0.2); border-color: #79c0ff; }
+    .role-icon-emoji { font-size: 15px; line-height: 1; }
+    .role-icon-label { font-size: 9px; font-weight: 800; line-height: 1.05; white-space: nowrap; }
+    .role-leader { background: rgba(242, 204, 96, 0.18); border-color: #f2cc60; color: #f2cc60; }
+    .role-active-leader { background: rgba(63, 185, 80, 0.18); border-color: #3fb950; color: #56d364; }
+    .role-officer { background: rgba(163, 113, 247, 0.18); border-color: #d2a8ff; color: #d2a8ff; }
+
+    .badges-row { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
     .rank-pill {
-      font-size: 11px; font-weight: 800; color: #58a6ff;
+      font-size: 10.5px; font-weight: 800; color: #58a6ff;
       background: rgba(88, 166, 255, 0.14); padding: 2px 7px; border-radius: 999px;
     }
+    .role-chip {
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .chip-leader { background: rgba(242, 204, 96, 0.2); color: #f2cc60; border: 1px solid rgba(242, 204, 96, 0.45); }
+    .chip-active-leader { background: rgba(63, 185, 80, 0.2); color: #56d364; border: 1px solid rgba(63, 185, 80, 0.45); }
+    .chip-officer { background: rgba(163, 113, 247, 0.2); color: #d2a8ff; border: 1px solid rgba(163, 113, 247, 0.45); }
+
     .full-uid-line {
       font-size: 13.5px; font-weight: 800; color: #ffffff;
       margin-top: 3px; word-break: break-all;
@@ -135,7 +197,6 @@
     .metric-val.rem { color: #ff9f87; }
     .metric-lbl { font-size: 9.5px; color: #8b949e; margin-top: 1px; }
 
-    /* Social Post + Like + Comment + Reply Thread */
     .social-post-card {
       margin-top: 9px; background: #0b1019; border: 1px solid #26354c;
       border-radius: 12px; padding: 9px;
@@ -203,31 +264,103 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- Big Guild Name + Auto Level & Next Level Glory Calculation -->
-    <div class="guild-hero">
-      <div class="hero-top">
-        <h1 class="guild-big-name">ᴬS™GAMER࿐</h1>
+    <!-- Free Fire Style Guild Crest Card (5 Taps on Guild Name Opens Admin PIN) -->
+    <div class="ff-crest-card">
+      <div class="crest-top-bar">
+        <span class="sub-tag" id="tapHint">গিল্ড ব্যানার</span>
         <span class="live" id="statusDot">● লাইভ</span>
       </div>
 
-      <div class="ff-level-panel">
-        <div class="ff-level-top">
-          <span class="ff-badge-lv" id="ffLevelBadge">🏅 লেভেল ১</span>
-          <span class="ff-need-txt" id="ffNeedGlory">পরবর্তী লেভেলে প্রয়োজন: 0</span>
-        </div>
-        <div class="ff-glory-line">
-          🔥 বর্তমান গ্লোরি: <span id="ffCurGlory">0</span> / <span id="ffNextGlory">0</span>
-        </div>
+      <div class="crest-center">
+        <h1 class="guild-tap-name" id="guildNameBtn" onclick="handleGuildNameTap()">ᴬS™GAMER࿐</h1>
+        <div class="guild-id-sub">গিল্ড ID: 3081576768</div>
+        <div class="maintain-pill" id="maintainGloryTxt">🛡️ পরবর্তী লেভেলে লাগবে: 20275</div>
+        <div class="glory-pair-line">🔥 <span id="ffCurGlory">15425</span> / <span id="ffNextGlory">35700</span></div>
+        <div class="level-ribbon" id="ffLevelBadge">লেভেল ৩</div>
+
         <div class="progress-track">
           <div class="progress-fill" id="ffProgressBar"></div>
         </div>
-        <div class="ff-sub-meta">
-          <span>সর্বমোট গিল্ড গ্লোরি: <b id="ffTotalGuildGlory">0</b></span>
+        <div class="crest-meta">
+          <span>সর্বমোট মেম্বার গ্লোরি: <b id="ffTotalGuildGlory">0</b></span>
           <span>সোমবার আপডেট: <b id="ffLastUpdate">এখনো হয়নি</b></span>
         </div>
       </div>
 
       <div class="notice-corner" id="noticeBox">📌 লিডারের নির্দেশনা: এখনো কোনো নির্দেশনা দেওয়া হয়নি।</div>
+    </div>
+
+    <!-- Secret PIN Prompt (Shown only after 5 clicks on Guild Name) -->
+    <div class="card hidden" id="secretPinBox">
+      <div class="title">
+        <span>🔐 অ্যাডমিন পিন যাচাই</span>
+        <button class="btn-ghost mini-btn" onclick="hidePinPrompt()">✖</button>
+      </div>
+      <div class="grid">
+        <input id="pinInput" class="full" type="password" placeholder="অ্যাডমিন পিন লিখুন" />
+      </div>
+      <div class="row">
+        <button class="btn-blue" onclick="openAdmin()">অ্যাডমিন খুলুন</button>
+      </div>
+    </div>
+
+    <!-- Hidden Admin Controls (Shown only after valid PIN) -->
+    <div class="card hidden" id="adminArea">
+      <div class="title">
+        <span>👑 অ্যাডমিন কন্ট্রোল</span>
+        <button class="btn-ghost mini-btn" onclick="closeAdmin()">🔒 লক</button>
+      </div>
+
+      <div class="slot-bar" id="slotStatusBox">পতাকা/রোল স্লট (মোট ৫): লোড হচ্ছে...</div>
+      <div class="row">
+        <button class="btn-ghost mini-btn" onclick="resetRoleSlots()">🔄 ৫টি পতাকা/রোল স্লট রিসেট</button>
+      </div>
+
+      <div class="sub-tag" style="margin-top:12px;">➕ নতুন মেম্বার (শুধু UID দিলেই হবে)</div>
+      <div class="grid" style="margin-top:4px;">
+        <input id="newUid" class="full" placeholder="নতুন মেম্বারের UID লিখুন" />
+      </div>
+      <div class="row">
+        <button class="btn-green" onclick="addNewMember()">➕ নতুন মেম্বার সেভ</button>
+      </div>
+
+      <div class="sub-tag" style="margin-top:12px;">📊 পুরনো মেম্বার গ্লোরি ও সোমবার আপডেট</div>
+      <div class="grid" style="margin-top:4px;">
+        <input id="upUid" placeholder="মেম্বারের UID" />
+        <input id="upTarget" type="number" placeholder="টার্গেট (ডিফল্ট 5000)" />
+        <input id="upPrev" type="number" placeholder="আগের গ্লোরি" />
+        <input id="upWeek" type="number" placeholder="এই সপ্তাহের গ্লোরি" />
+      </div>
+      <div class="row">
+        <button class="btn-blue" onclick="adminUpdateGlory()">💾 গ্লোরি সেভ</button>
+        <button class="btn-amber" onclick="toggleMondayPanel()">📅 সোমবার আপডেট</button>
+      </div>
+
+      <div id="mondayPanel" class="monday-box hidden">
+        <div class="title" style="margin-bottom:6px;">
+          <span>📅 সোমবারের গিল্ড লেভেল ও গ্লোরি আপডেট</span>
+          <button class="btn-ghost mini-btn" onclick="toggleMondayPanel()">✖</button>
+        </div>
+        <div class="grid">
+          <input id="monLevelInput" placeholder="লেভেল (যেমন: লেভেল ৩ বা ৪)" />
+          <input id="monCurGloryInput" type="number" placeholder="বর্তমান গ্লোরি (যেমন: 15425)" />
+          <input id="monNextGloryInput" class="full" type="number" placeholder="পরবর্তী লেভেলের গ্লোরি (যেমন: 35700)" />
+        </div>
+        <div class="row">
+          <button class="btn-green" onclick="saveMondayGuildUpdate()">✅ লেভেল ও গ্লোরি সেভ করুন</button>
+          <button class="btn-amber" onclick="resetWeekGloryForNewWeek()">🔄 নতুন সপ্তাহ রিসেট</button>
+        </div>
+      </div>
+
+      <div class="sub-tag" style="margin-top:12px;">📢 লিডারের নির্দেশনা</div>
+      <div class="row" style="margin-top:4px;">
+        <textarea id="noticeInput" rows="2" placeholder="লিডার যা নির্দেশনা দেবেন তা এখানে লিখুন..."></textarea>
+      </div>
+      <div class="row">
+        <button class="btn-ghost" onclick="saveNotice()">📌 নির্দেশনা সেভ</button>
+      </div>
+
+      <div class="msg" id="aMsg"></div>
     </div>
 
     <!-- Leaderboard -->
@@ -260,61 +393,6 @@
       </div>
       <div class="msg" id="mCalcMsg"></div>
     </div>
-
-    <!-- Admin PIN & Controls -->
-    <div class="card">
-      <div id="pinBox">
-        <div class="title">🔐 অ্যাডমিন পিন</div>
-        <div class="grid">
-          <input id="pinInput" class="full" type="password" placeholder="অ্যাডমিন পিন লিখুন" />
-        </div>
-        <div class="row">
-          <button class="btn-ghost" onclick="openAdmin()">অ্যাডমিন খুলুন</button>
-        </div>
-      </div>
-
-      <div id="adminArea" class="hidden">
-        <div class="title">
-          <span>👑 অ্যাডমিন কন্ট্রোল</span>
-          <button class="btn-ghost mini-btn" onclick="closeAdmin()">🔒 লক</button>
-        </div>
-
-        <div class="slot-bar" id="slotStatusBox">পতাকা স্লট (মোট ৫): লোড হচ্ছে...</div>
-        <div class="row">
-          <button class="btn-ghost mini-btn" onclick="resetRoleSlots()">🔄 ৫টি পতাকা স্লট রিসেট</button>
-        </div>
-
-        <div class="sub-tag" style="margin-top:12px;">➕ নতুন মেম্বার (শুধু UID দিলেই হবে)</div>
-        <div class="grid" style="margin-top:4px;">
-          <input id="newUid" class="full" placeholder="নতুন মেম্বারের UID লিখুন" />
-        </div>
-        <div class="row">
-          <button class="btn-green" onclick="addNewMember()">➕ নতুন মেম্বার সেভ</button>
-        </div>
-
-        <div class="sub-tag" style="margin-top:12px;">📊 পুরনো মেম্বার গ্লোরি ও সোমবার আপডেট</div>
-        <div class="grid" style="margin-top:4px;">
-          <input id="upUid" placeholder="মেম্বারের UID" />
-          <input id="upTarget" type="number" placeholder="টার্গেট (ডিফল্ট 5000)" />
-          <input id="upPrev" type="number" placeholder="আগের গ্লোরি" />
-          <input id="upWeek" type="number" placeholder="এই সপ্তাহের গ্লোরি" />
-        </div>
-        <div class="row">
-          <button class="btn-blue" onclick="adminUpdateGlory()">💾 গ্লোরি সেভ</button>
-          <button class="btn-amber" onclick="mondayWeeklyUpdate()">📅 সোমবার আপডেট</button>
-        </div>
-
-        <div class="sub-tag" style="margin-top:12px;">📢 লিডারের নির্দেশনা</div>
-        <div class="row" style="margin-top:4px;">
-          <textarea id="noticeInput" rows="2" placeholder="লিডার যা নির্দেশনা দেবেন তা এখানে লিখুন..."></textarea>
-        </div>
-        <div class="row">
-          <button class="btn-ghost" onclick="saveNotice()">📌 নির্দেশনা সেভ</button>
-        </div>
-
-        <div class="msg" id="aMsg"></div>
-      </div>
-    </div>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -324,15 +402,29 @@
     const DEFAULT_TARGET = 5000;
     const MAX_SPECIAL_SLOTS = 5;
 
-    const LEVEL_MILESTONES = [
-      { level: 1, req: 0 },
-      { level: 2, req: 5000 },
-      { level: 3, req: 15000 },
-      { level: 4, req: 35700 },
-      { level: 5, req: 75000 },
-      { level: 6, req: 150000 },
-      { level: 7, req: 300000 }
-    ];
+    const ROLE_META = {
+      leader: {
+        emoji: "👑",
+        shortLabel: "লিডার",
+        badgeText: "👑 লিডার",
+        boxClass: "role-leader",
+        chipClass: "chip-leader"
+      },
+      active_leader: {
+        emoji: "⚡",
+        shortLabel: "অ্যাক্টিভ লিডার",
+        badgeText: "⚡ অ্যাক্টিভ লিডার",
+        boxClass: "role-active-leader",
+        chipClass: "chip-active-leader"
+      },
+      officer: {
+        emoji: "🛡️",
+        shortLabel: "অফিসার",
+        badgeText: "🛡️ অফিসার",
+        boxClass: "role-officer",
+        chipClass: "chip-officer"
+      }
+    };
 
     const firebaseConfig = {
       apiKey: "AIzaSyA7odik8s5HWkXtaABHbx3fSvg9twWcMpI",
@@ -347,18 +439,48 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-    const membersRef = db.ref("as_gamer_v9/members");
-    const noticeRef = db.ref("as_gamer_v9/notice");
-    const metaRef = db.ref("as_gamer_v9/meta");
+    const membersRef = db.ref("as_gamer_v12/members");
+    const noticeRef = db.ref("as_gamer_v12/notice");
+    const guildStatusRef = db.ref("as_gamer_v12/guildStatus");
 
     let members = {};
     let notice = "এখনো কোনো নির্দেশনা দেওয়া হয়নি।";
-    let metaInfo = { lastUpdate: "এখনো হয়নি" };
-    let isAdmin = sessionStorage.getItem("as_v9_admin") === "1";
+    let guildStatus = {
+      level: "লেভেল ৩",
+      currentGlory: 15425,
+      nextGlory: 35700,
+      lastUpdate: "এখনো হয়নি"
+    };
+    let isAdmin = sessionStorage.getItem("as_v12_admin") === "1";
+    let tapCount = 0;
+    let tapTimer = null;
     let memberShotBase64 = "";
     let expandedComments = {};
     let activeReplyKey = "";
-    let likedPosts = JSON.parse(localStorage.getItem("as_v9_liked") || "{}");
+    let likedPosts = JSON.parse(localStorage.getItem("as_v12_liked") || "{}");
+
+    function handleGuildNameTap() {
+      if (isAdmin) {
+        document.getElementById("adminArea").classList.remove("hidden");
+        return;
+      }
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => {
+        tapCount = 0;
+      }, 1800);
+
+      if (tapCount >= 5) {
+        tapCount = 0;
+        document.getElementById("secretPinBox").classList.remove("hidden");
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    function hidePinPrompt() {
+      document.getElementById("secretPinBox").classList.add("hidden");
+      document.getElementById("pinInput").value = "";
+    }
 
     function uidKey(uid) {
       return String(uid).trim().replace(/[.#$[\]/]/g, "_");
@@ -373,21 +495,55 @@
       return { dateStr, timeStr, weekNo, ts: Date.now() };
     }
 
-    function calculateLevelProgress(totalGlory) {
-      let currentLv = LEVEL_MILESTONES[0];
-      let nextLv = LEVEL_MILESTONES[LEVEL_MILESTONES.length - 1];
-      for (let i = 0; i < LEVEL_MILESTONES.length; i++) {
-        if (totalGlory >= LEVEL_MILESTONES[i].req) {
-          currentLv = LEVEL_MILESTONES[i];
-          nextLv = LEVEL_MILESTONES[Math.min(i + 1, LEVEL_MILESTONES.length - 1)];
-        }
+    function toggleMondayPanel() {
+      const panel = document.getElementById("mondayPanel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) {
+        document.getElementById("monLevelInput").value = guildStatus.level || "";
+        document.getElementById("monCurGloryInput").value = guildStatus.currentGlory ?? "";
+        document.getElementById("monNextGloryInput").value = guildStatus.nextGlory ?? "";
       }
-      const needMore = Math.max(0, nextLv.req - totalGlory);
-      const span = Math.max(1, nextLv.req - currentLv.req);
-      const pct = nextLv.req === currentLv.req
-        ? 100
-        : Math.min(100, Math.max(0, Math.round(((totalGlory - currentLv.req) / span) * 100)));
-      return { levelName: `লেভেল ${currentLv.level}`, currentGlory: totalGlory, nextGlory: nextLv.req, needMore, pct };
+    }
+
+    function saveMondayGuildUpdate() {
+      if (!isAdmin) return;
+      const info = nowInfo();
+      const level = document.getElementById("monLevelInput").value.trim() || guildStatus.level || "লেভেল ৩";
+      const currentGlory = document.getElementById("monCurGloryInput").value === ""
+        ? Number(guildStatus.currentGlory || 0)
+        : Number(document.getElementById("monCurGloryInput").value);
+      const nextGlory = document.getElementById("monNextGloryInput").value === ""
+        ? Number(guildStatus.nextGlory || 35700)
+        : Number(document.getElementById("monNextGloryInput").value);
+
+      guildStatusRef.set({
+        level,
+        currentGlory,
+        nextGlory,
+        lastUpdate: `${info.dateStr} ${info.timeStr}`
+      }).then(() => {
+        const need = Math.max(0, nextGlory - currentGlory);
+        document.getElementById("aMsg").innerText =
+          `সোমবার আপডেট সেভ হয়েছে! ${level} | পরবর্তী লেভেলে লাগবে: ${need} গ্লোরি`;
+        document.getElementById("mondayPanel").classList.add("hidden");
+      });
+    }
+
+    function resetWeekGloryForNewWeek() {
+      if (!isAdmin) return;
+      if (!confirm("নতুন সপ্তাহের জন্য মেম্বারদের এই সপ্তাহের গ্লোরি আগের গ্লোরিতে যোগ করে ০ করবেন?")) return;
+      const info = nowInfo();
+      const updates = {};
+      Object.entries(members).forEach(([k, m]) => {
+        updates[k + "/prevGlory"] = Number(m.prevGlory || 0) + Number(m.weekGlory || 0);
+        updates[k + "/weekGlory"] = 0;
+        updates[k + "/isNew"] = false;
+        updates[k + "/weekNo"] = info.weekNo;
+        updates[k + "/updatedAt"] = info.ts;
+      });
+      membersRef.update(updates);
+      guildStatusRef.child("lastUpdate").set(`${info.dateStr} ${info.timeStr}`);
+      document.getElementById("aMsg").innerText = "নতুন সপ্তাহের মেম্বার গ্লোরি রিসেট সম্পন্ন হয়েছে!";
     }
 
     function compressImageFile(file, maxWidth = 640, quality = 0.65) {
@@ -432,7 +588,7 @@
     function openAdmin() {
       if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
         isAdmin = true;
-        sessionStorage.setItem("as_v9_admin", "1");
+        sessionStorage.setItem("as_v12_admin", "1");
         document.getElementById("pinInput").value = "";
         syncAdmin();
       } else {
@@ -442,12 +598,12 @@
 
     function closeAdmin() {
       isAdmin = false;
-      sessionStorage.removeItem("as_v9_admin");
+      sessionStorage.removeItem("as_v12_admin");
       syncAdmin();
     }
 
     function syncAdmin() {
-      document.getElementById("pinBox").classList.toggle("hidden", isAdmin);
+      document.getElementById("secretPinBox").classList.add("hidden");
       document.getElementById("adminArea").classList.toggle("hidden", !isAdmin);
       render();
     }
@@ -461,7 +617,7 @@
       const used = getAssignedSpecialCount();
       const hasFlag = Boolean(members[k]?.flagType);
       if (!hasFlag && used >= MAX_SPECIAL_SLOTS) {
-        alert("৫টি পতাকা স্লটই পূর্ণ! নতুন কাউকে দিতে চাইলে আগে রিসেট করুন।");
+        alert("৫টি পতাকা/রোল স্লটই পূর্ণ! নতুন কাউকে দিতে চাইলে আগে রিসেট করুন।");
         return;
       }
       const nextVal = members[k]?.flagType === flagType ? "" : flagType;
@@ -470,11 +626,11 @@
 
     function resetRoleSlots() {
       if (!isAdmin) return;
-      if (!confirm("সব মেম্বারের বিশেষ পতাকা রিসেট করে ৫টি স্লট আবার খালি করবেন?")) return;
+      if (!confirm("সব মেম্বারের রোল/পতাকা রিসেট করে ৫টি স্লট আবার খালি করবেন?")) return;
       const updates = {};
       Object.keys(members).forEach(k => { updates[k + "/flagType"] = ""; });
       membersRef.update(updates);
-      document.getElementById("aMsg").innerText = "৫টি পতাকা স্লট রিসেট করা হয়েছে।";
+      document.getElementById("aMsg").innerText = "৫টি রোল/পতাকা স্লট রিসেট করা হয়েছে।";
     }
 
     function addNewMember() {
@@ -529,25 +685,8 @@
         document.getElementById("upPrev").value = "";
         document.getElementById("upWeek").value = "";
         document.getElementById("upTarget").value = "";
-        document.getElementById("aMsg").innerText = `UID ${uid} এর গ্লোরি ও লেভেল হিসাব আপডেট হয়েছে।`;
+        document.getElementById("aMsg").innerText = `UID ${uid} এর গ্লোরি হিসাব আপডেট হয়েছে।`;
       });
-    }
-
-    function mondayWeeklyUpdate() {
-      if (!isAdmin) return;
-      if (!confirm("সোমবারের সাপ্তাহিক আপডেট করবেন? এই সপ্তাহের গ্লোরি আগের গ্লোরিতে যোগ হয়ে নতুন সপ্তাহ শুরু হবে।")) return;
-      const info = nowInfo();
-      const updates = {};
-      Object.entries(members).forEach(([k, m]) => {
-        updates[k + "/prevGlory"] = Number(m.prevGlory || 0) + Number(m.weekGlory || 0);
-        updates[k + "/weekGlory"] = 0;
-        updates[k + "/isNew"] = false;
-        updates[k + "/weekNo"] = info.weekNo;
-        updates[k + "/updatedAt"] = info.ts;
-      });
-      membersRef.update(updates);
-      metaRef.set({ lastUpdate: `${info.dateStr} ${info.timeStr}` });
-      document.getElementById("aMsg").innerText = "সোমবারের সাপ্তাহিক আপডেট সম্পন্ন হয়েছে!";
     }
 
     function setMemberTag(k, tag) {
@@ -639,7 +778,7 @@
       const alreadyLiked = Boolean(likedPosts[k]);
       const nextLikes = alreadyLiked ? Math.max(0, curLikes - 1) : curLikes + 1;
       likedPosts[k] = !alreadyLiked;
-      localStorage.setItem("as_v9_liked", JSON.stringify(likedPosts));
+      localStorage.setItem("as_v12_liked", JSON.stringify(likedPosts));
       membersRef.child(k + "/post/likes").set(nextLikes);
     }
 
@@ -690,13 +829,6 @@
       });
     }
 
-    function getFlagIcon(flagType) {
-      if (flagType === "leader") return { icon: "🚩", cls: "flag-leader", title: "লিডার পতাকা" };
-      if (flagType === "officer") return { icon: "🛡️", cls: "flag-officer", title: "অফিসার পতাকা" };
-      if (flagType === "special") return { icon: "⭐", cls: "flag-special", title: "বিশেষ পতাকা" };
-      return { icon: "🎮", cls: "", title: "মেম্বার" };
-    }
-
     function render() {
       document.getElementById("noticeBox").innerText = "📌 লিডারের নির্দেশনা:\n" + notice;
 
@@ -711,20 +843,23 @@
         })
         .sort((a, b) => b.totalGlory - a.totalGlory);
 
-      const totalGuildGlory = list.reduce((sum, m) => sum + m.totalGlory, 0);
-      const lvInfo = calculateLevelProgress(totalGuildGlory);
+      const totalMembersGlory = list.reduce((sum, m) => sum + m.totalGlory, 0);
+      const curGl = Number(guildStatus.currentGlory || 0);
+      const nxtGl = Math.max(1, Number(guildStatus.nextGlory || 35700));
+      const needGl = Math.max(0, nxtGl - curGl);
+      const pct = Math.min(100, Math.max(0, Math.round((curGl / nxtGl) * 100)));
 
-      document.getElementById("ffLevelBadge").innerText = `🏅 ${lvInfo.levelName}`;
-      document.getElementById("ffNeedGlory").innerText = `পরবর্তী লেভেলে প্রয়োজন: ${lvInfo.needMore}`;
-      document.getElementById("ffCurGlory").innerText = lvInfo.currentGlory;
-      document.getElementById("ffNextGlory").innerText = lvInfo.nextGlory;
-      document.getElementById("ffProgressBar").style.width = `${lvInfo.pct}%`;
-      document.getElementById("ffTotalGuildGlory").innerText = totalGuildGlory;
-      document.getElementById("ffLastUpdate").innerText = metaInfo.lastUpdate || "এখনো হয়নি";
+      document.getElementById("ffLevelBadge").innerText = guildStatus.level || "লেভেল ৩";
+      document.getElementById("maintainGloryTxt").innerText = `🛡️ পরবর্তী লেভেলে লাগবে: ${needGl}`;
+      document.getElementById("ffCurGlory").innerText = curGl;
+      document.getElementById("ffNextGlory").innerText = nxtGl;
+      document.getElementById("ffProgressBar").style.width = `${pct}%`;
+      document.getElementById("ffTotalGuildGlory").innerText = totalMembersGlory;
+      document.getElementById("ffLastUpdate").innerText = guildStatus.lastUpdate || "এখনো হয়নি";
 
       const used = getAssignedSpecialCount();
       document.getElementById("slotStatusBox").innerText =
-        `পতাকা স্লট (মোট ৫): ${used}/5 ব্যবহৃত • অবশিষ্ট: ${Math.max(0, MAX_SPECIAL_SLOTS - used)}টি`;
+        `পতাকা/রোল স্লট (মোট ৫): ${used}/5 ব্যবহৃত • অবশিষ্ট: ${Math.max(0, MAX_SPECIAL_SLOTS - used)}টি`;
 
       const box = document.getElementById("boardList");
       if (!list.length) {
@@ -734,7 +869,21 @@
 
       box.innerHTML = list.map((m, idx) => {
         const rank = idx + 1;
-        const fl = getFlagIcon(m.flagType || "");
+        const role = ROLE_META[m.flagType] || null;
+
+        const leftBoxHtml = role
+          ? `<div class="role-icon-box ${role.boxClass}" title="${role.badgeText}">
+               <span class="role-icon-emoji">${role.emoji}</span>
+               <span class="role-icon-label">${role.shortLabel}</span>
+             </div>`
+          : `<div class="role-icon-box" title="মেম্বার">
+               <span class="role-icon-emoji">🎮</span>
+               <span class="role-icon-label" style="color:#8b949e;">মেম্বার</span>
+             </div>`;
+
+        const roleChipHtml = role
+          ? `<span class="role-chip ${role.chipClass}">${role.badgeText}</span>`
+          : "";
 
         let statusHtml = m.onlineState === "offline"
           ? '<span class="st-off">⚫ অফলাইন</span>'
@@ -816,9 +965,9 @@
 
         const adminBtns = isAdmin ? `
           <div class="admin-actions">
-            <button class="btn-amber mini-btn" onclick="assignFlagSlot('${m.key}','leader')">🚩 লিডার</button>
+            <button class="btn-amber mini-btn" onclick="assignFlagSlot('${m.key}','leader')">👑 লিডার</button>
+            <button class="btn-green mini-btn" onclick="assignFlagSlot('${m.key}','active_leader')">⚡ অ্যাক্টিভ লিডার</button>
             <button class="btn-purple mini-btn" onclick="assignFlagSlot('${m.key}','officer')">🛡️ অফিসার</button>
-            <button class="btn-blue mini-btn" onclick="assignFlagSlot('${m.key}','special')">⭐ বিশেষ</button>
             <button class="btn-green mini-btn" onclick="setMemberTag('${m.key}','gift')">🎁 গিফট</button>
             <button class="btn-red mini-btn" onclick="setMemberTag('${m.key}','warning')">⚠️ ওয়ার্নিং</button>
             <button class="btn-ghost mini-btn" onclick="setMemberTag('${m.key}','online')">🟢 অনলাইন</button>
@@ -831,9 +980,13 @@
           <div class="pro-item">
             <div class="pro-top">
               <div class="pro-left">
-                <div class="flag-box ${fl.cls}" title="${fl.title}">${fl.icon}</div>
+                ${leftBoxHtml}
                 <div style="min-width:0;">
-                  <span class="rank-pill">#${rank}</span>${m.isNew ? ' <span class="rank-pill">🆕 নতুন</span>' : ""}
+                  <div class="badges-row">
+                    <span class="rank-pill">#${rank}</span>
+                    ${roleChipHtml}
+                    ${m.isNew ? '<span class="rank-pill">🆕 নতুন</span>' : ""}
+                  </div>
                   <div class="full-uid-line">UID: ${m.uid}</div>
                   <div class="join-line">জয়েন: ${m.joinedAt || "-"}</div>
                 </div>
@@ -866,8 +1019,8 @@
       render();
     });
 
-    metaRef.on("value", snap => {
-      if (snap.val()) metaInfo = snap.val();
+    guildStatusRef.on("value", snap => {
+      if (snap.val()) guildStatus = snap.val();
       render();
     });
 
